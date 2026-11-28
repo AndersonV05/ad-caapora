@@ -644,6 +644,14 @@ dialog .dd .ac{position:static!important;background:none!important;padding:14px 
 /* Compartilhar culto */
 .up-sh{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,172,79,.5);background:rgba(217,172,79,.08);color:var(--ouro2);font:800 .74rem 'Nunito Sans',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .up-sh:hover,.up-sh:focus-visible{background:var(--ouro);color:#2a1d03;outline:none}
+#offline{position:sticky;top:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 16px;background:#7a1f2b;color:#fff;font-weight:600;text-align:center}
+#offline[hidden]{display:none}
+.rota-top{display:flex;width:100%;max-width:520px;margin:14px 0 6px;font-size:1.08rem;min-height:56px;gap:8px}
+.rota-top[hidden]{display:none}
+.hist{display:grid;gap:8px;margin-top:12px}
+.hi{border:1px solid var(--line);background:var(--vidro);border-radius:14px;padding:10px 12px;line-height:1.4}
+.hi small{display:block;color:var(--mut);margin-top:2px}
+#hfil{width:100%;margin-top:10px}
 </style>
 </head>
 <body>
@@ -686,7 +694,7 @@ dialog .dd .ac{position:static!important;background:none!important;padding:14px 
 
 <div id="cpage"><div class="cpi">
  <button class="btn sm g cback" onclick="goHome('congs')">‹ Todas as congregações</button>
- <h1 id="cNome"></h1><p id="cLoc"></p><div id="cPessoas"></div>
+ <h1 id="cNome"></h1><p id="cLoc"></p><a class="btn rota-top" id="cRotaTop" target="_blank" rel="noopener" hidden>📍 Como chegar</a><div id="cPessoas"></div>
  <div class="foto" id="cFoto">Foto da fachada em breve</div>
  <div class="ac" style="margin:0"><a class="btn" id="cRota" target="_blank" rel="noopener">Como chegar</a><button class="btn g" onclick="verObreiros()">Ver obreiros</button><button class="btn g adm-b" id="bInfo" style="display:none" onclick="abrirAdm('geral')">Editar dados</button><button class="btn adm-b" id="bManage" style="display:none" onclick="$('#agenda').scrollIntoView({behavior:'smooth'});">Gerenciar cultos</button></div>
  <div id="cDest" hidden></div>
@@ -735,26 +743,15 @@ dialog .dd .ac{position:static!important;background:none!important;padding:14px 
 <script>
 const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const DIA=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-const TIPOS=['Culto','Escola Bíblica','Reunião','Santa Ceia','Vigília','Gincana','Evento especial','Ensaio','Consideração','Outro'];
-const TC={'Culto':'#3f62c9','Escola Bíblica':'#2f8f6b','Reunião':'#7a5ac8','Santa Ceia':'#a8335a','Vigília':'#c76a2b','Gincana':'#d1478f','Evento especial':'#d9ac4f','Ensaio':'#2a8fa8','Consideração':'#6d7aa5','Outro':'#5a6788'};
+const TIPOS=['Congresso','Culto da Família','Culto das Crianças','Culto das Irmãs','Culto de Doutrina','Culto de Jovens','Culto de Missões','Culto de Quarta','Culto dos Varões','Círculo de Oração','Ensaio','Escola Bíblica','Evento especial','Reunião','Reunião dos Obreiros','Santa Ceia','Vigília'];
+const TC={'Congresso':'#ffd23f','Culto da Família':'#c6a8ff','Culto das Crianças':'#6bb8ff','Culto das Irmãs':'#ff7ac0','Culto de Doutrina':'#5b7cff','Culto de Jovens':'#1fd1a5','Culto de Missões':'#22c7e8','Culto de Quarta':'#ff8a3d','Culto dos Varões':'#c9a27a','Círculo de Oração':'#ff6b6b','Ensaio':'#80cbc4','Escola Bíblica':'#9ccc65','Evento especial':'#b0bec5','Reunião':'#a1887f','Reunião dos Obreiros':'#d66cff','Santa Ceia':'#e05a7a','Vigília':'#8e7cff'};
 const QS={all:'Toda semana',a0:'Semana A (alternada)',a1:'Semana B (alternada)',f1:'Só na 1ª semana do mês',nf:'Todas, menos a 1ª semana do mês',n1:'1º domingo do mês',n2:'2º domingo do mês',n3:'3º domingo do mês',n4:'4º domingo do mês',n5:'5º domingo do mês',date:'Só uma data'};
 let REF=new Date(2026,10,25); // quarta da "Semana A" (culto na sede); a seguinte é a "Semana B"
-const NOMES=['Nova Vida','Fonte Viva','Nova Redenção','Fonte de Jacó','Esperança','Bem-Aventurada','Vitória','Manancial','Estrela da Manhã','Rosa de Saron','Central','Novo Alvorecer','Betel','Capim de Cheiro de Baixo','Capim de Cheiro de Cima','Divisa (Canaã)','Dois Rios','Brejo de Lima'];
-const C=[{n:'Templo Sede',b:'Caaporã',e:''}];
-NOMES.forEach(n=>C.push({n,b:'Caaporã',e:'',photos:[],lat:null,lng:null}));
-C.forEach((c,i)=>c.cor='hsl('+((i*47)%360)+' 55% 40%)');
+const C=[{n:'Templo Sede',b:'Caaporã',e:'',photos:[],lat:null,lng:null,cor:'hsl(0 55% 40%)',obreiros:[]}];
 
-function defRules(){
- const r=[],a=(c,w,t,tipo,q)=>r.push({id:r.length+1,c,w,h:'19:00',f:'21:00',t,tipo,q:q||'all'});
- a(0,1,'Escola Bíblica','Escola Bíblica');a(0,3,'Culto de Quarta','Culto','a0');a(0,3,'Reunião dos Obreiros','Reunião','a1');
- a(0,5,'Culto de Doutrina','Culto','nf');a(0,5,'Santa Ceia','Santa Ceia','f1');
- const dom=[['Círculo de Oração das Irmãs','Reunião'],['Culto de Missões','Culto'],['Culto das Crianças','Culto'],['Culto de Jovens','Culto'],['Culto de Varão','Culto']];dom.forEach((x,i)=>a(0,0,x[0],x[1],'n'+(i+1)));
- for(let c=1;c<C.length;c++){a(c,2,'Culto de Doutrina','Culto');a(c,4,'Escola Bíblica','Escola Bíblica');dom.forEach((x,i)=>a(c,0,x[0],x[1],'n'+(i+1)))}
- return r;
-}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
-const REN=t=>String(t||'').replace(/Culto\s+(de|dos)\s+Homem?n?s?\b/gi,'Culto de Varão').replace(/Culto\s+Infantil/gi,'Culto das Crianças');
+const REN=t=>String(t||'').replace(/Culto\s+(de|dos)\s+(Homem?n?s?|Var(ão|ões|oes|ao))\b/gi,'Culto dos Varões').replace(/Culto\s+Infantil/gi,'Culto das Crianças');
 let TALIAS={},BD={};
 const bdPL=e=>{const b=e.bd;if(!b||!(b.p||b.l))return '';return '<span class="bdp">'+(b.p?'<span>Pregador: <b>'+esc(b.p)+'</b></span>':'')+(b.l?'<span>Louvor: <b>'+esc(b.l)+'</b></span>':'')+'</span>'};
 const tA=t=>{t=REN(t);let k=0;while(TALIAS[t]&&k++<10)t=TALIAS[t];return t};
@@ -775,7 +772,7 @@ const SB_URL='https://rjeznwrvvlnctrsqozip.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqZXpud3J2dmxuY3Ryc3FvemlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3Mzc1NDgsImV4cCI6MjExMTMxMzU0OH0.ZiBmit0feMak9Dkanv-h3h_urhNqonAvjKu1OckhX1M';
 let MASTER='',SENHA=null,ultimaCarga=0;
 let st={y:0,m:0,sel:new Date(),fc:0,ft:'all',admin:false,own:-1,q:''};
-let custom=[],cancels=[],rules=defRules(),rows=[],savedTypes=[],typeColors={...TC},notices=[],substituicoes=[];
+let custom=[],cancels=[],rules=[],rows=[],savedTypes=[],typeColors={...TC},notices=[],substituicoes=[];
 const sbH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 async function sbGet(t){const r=await fetch(SB_URL+'/rest/v1/'+t,{headers:sbH});if(!r.ok)throw new Error('Falha ao carregar');return r.json()}
 async function rpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH,body:JSON.stringify(args)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message==='bloqueado'?'Muitas tentativas erradas. Aguarde 10 minutos e tente de novo.':j&&j.message==='sem permissão'?'Sem permissão. Entre novamente.':'Não foi possível salvar. Tente de novo.');return j}
@@ -839,12 +836,12 @@ async function carregar(){
  CACHEUSADO=false;
  try{
   const [cs,rg,ev,cn,ob,cf,su]=await Promise.all(['congregacoes?select=*&order=id','regras?select=*&order=id','eventos?select=*&order=data','cancelamentos?select=*','obreiros?select=*&order=id','config?select=*&chave=not.like.bd:*','substituicoes?select=*&order=data'].map(sbGetC));
-  const sn=C.map(c=>c&&c.senha);
+  const sn=C.map(c=>c&&c.senha);C.length=0;
   cs.forEach(c=>{C[c.id]={n:c.nome,b:c.bairro,e:c.endereco||'',cor:c.cor,lat:c.lat,lng:c.lng,photos:c.fotos||[],cover:c.capa||0,dirigente:c.dirigente||'',vice:c.vice||'',setor:Math.min(3,Math.max(1,Number(c.setor)||1)),obreiros:[],senha:sn[c.id]}});
   rules=rg.map(r=>({id:r.id,c:r.cong_id,w:r.dia_semana,h:r.hora||'',f:r.fim||'',t:r.titulo,tipo:r.tipo||'',q:r.padrao,date:r.data||''}));
   custom=ev.map(e=>({id:e.id,c:e.cong_id,t:e.titulo,tipo:e.tipo||'',data:e.data,fim:e.data_fim||'',h:e.hora||'',f:e.hora_fim||'',obs:e.obs||'',rep:e.repete,ate:e.ate||''}));
   cancels=cn.map(x=>x.cong_id+'|'+x.data+'|'+x.chave);
-  substituicoes=su.map(x=>({c:x.cong_id,data:x.data,t:x.titulo,tipo:x.tipo||'Culto',h:x.hora||'19:00',f:x.fim||'21:00'}));
+  substituicoes=su.map(x=>({c:x.cong_id,data:x.data,t:x.titulo,tipo:x.tipo||'Evento especial',h:x.hora||'19:00',f:x.fim||'21:00'}));
   ob.forEach(o=>{if(C[o.cong_id])C[o.cong_id].obreiros.push({nome:o.nome,funcao:o.funcao})});
   const sa=cf.find(x=>x.chave==='semana_a');if(sa&&sa.valor)REF=new Date(sa.valor+'T00:00');
   const ct=cf.find(x=>x.chave==='tipos_culto');if(ct&&ct.valor){ADM.tz=ct.valor;try{const z=JSON.parse(ct.valor);if(Array.isArray(z)){savedTypes=z.map(x=>x.nome).filter(Boolean);typeColors={...TC};TALIAS={};z.forEach(x=>{if(x.nome&&x.cor)typeColors[x.nome]=x.cor;(x.antigos||[]).forEach(a=>{if(a&&a!==x.nome)TALIAS[a]=x.nome})});}}catch(_){}}
@@ -856,15 +853,17 @@ async function carregar(){
   unificarSede();
   ultimaCarga=CACHEUSADO?0:Date.now();
   if(CACHEUSADO)toast('Sem conexão. Mostrando a última programação salva.');
-  CARGA='ok';
+  CARGA='ok';offlineUI();
   if(st.admin&&st.own<0){try{await carregarSenhas()}catch(_){}}
- }catch(e){if(CARGA!=='ok')CARGA='erro';toast('Sem conexão com o banco. Mostrando dados de exemplo.');try{admRender()}catch(_){}return false}
+ }catch(e){if(CARGA!=='ok')CARGA='erro';offlineUI();try{admRender()}catch(_){}return false}
  return true;
 }
 async function carregarSenhas(){const l=await rpc('listar_senhas',{p_senha:SENHA});l.forEach(x=>{if(x.cong_id<0)MASTER=x.senha;else if(C[x.cong_id])C[x.cong_id].senha=x.senha})}
 function atualizar(){[chips,titulos,draw,congs,renderHomeContent].forEach(f=>{try{f()}catch(x){console.error(x)}});admAtualizar()}
 function admAtualizar(){if(!document.body.classList.contains('ap'))return;const sh=$('#adSheet'),a=document.activeElement;
  if(sh&&sh.classList.contains('on'))return;if(ADM.sub||ADM.tipos||(a&&$('#adMain').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='search'))return;admRender()}
+function offlineUI(){let e=$('#offline');if(CARGA!=='erro'){if(e)e.hidden=true;return}
+ if(!e){document.body.insertAdjacentHTML('afterbegin','<div id="offline" role="alert"><span>Sem conexão, tente de novo.</span><button type="button" class="btn sm" onclick="recarregar(this)">Tentar de novo</button></div>');e=$('#offline')}e.hidden=false}
 function recarregar(b){if(b){b.disabled=true;b.textContent='Carregando…'}CARGA='carregando';admRender();carregar().then(ok=>{if(ok)atualizar();else admRender()})}
 async function migrarFotos(){
  try{let n=0;
@@ -872,6 +871,8 @@ async function migrarFotos(){
    const novas=[];for(const x of c.photos)novas.push(/^data:/.test(x)?await admUp(x,'ft',true):x);
    c.photos=novas;await salvarCong(i);n++}
   if(n){toast('Fotos de '+n+' congregação(ões) movidas para o armazenamento.');try{congs();titulos()}catch(_){}}
+  const pend=notices.filter(a=>/^data:/.test(a.banner||''));
+  if(pend.length){for(const a of pend)a.banner=await admUp(a.banner,'av',true);await saveConfig('avisos',JSON.stringify(notices));toast('Imagens de '+pend.length+' aviso(s) movidas para o armazenamento.');try{renderHomeContent()}catch(_){}}
  }catch(x){console.warn('Migração de fotos falhou',x)}
 }
 async function salvarCong(i,extra){const c=C[i];await rpc('salvar_congregacao',{p_cong:i,p_senha:SENHA,p_d:{n:c.n,b:c.b,e:c.e,lat:c.lat==null?'':c.lat,lng:c.lng==null?'':c.lng,photos:c.photos||[],cover:c.cover||0,dirigente:c.dirigente||'',vice:c.vice||'',...(extra||{})}})}
@@ -992,7 +993,7 @@ function semana(){
   const bn=e.bd&&e.bd.b,d=e.date,rot=e.i==0?'Hoje':e.i==1?'Amanhã':DIA[d.getDay()].slice(0,3);
   return '<button type="button" class="upcoming-card'+(bn?' hb':'')+'" role="listitem" onclick="goTo(new Date('+d.getFullYear()+','+d.getMonth()+','+d.getDate()+'))" style="--event-color:'+ecor(e)+'">'
    +(bn?'<img class="upb" src="'+e.bd.b+'" alt="Banner: '+esc(e.t)+'" loading="lazy">':'<span class="upb upx" aria-hidden="true"><small>'+rot+'</small><b>'+d.getDate()+'</b><small>'+MES[d.getMonth()].slice(0,3)+'</small><em>'+fh(e.h)+'</em></span>')
-   +'<span class="up-tag">'+esc(e.tipo||'Culto')+'</span><h3>'+esc(e.t)+'</h3><p>'+esc(C[st.fc].n)+'</p>'+bdPL(e)
+   +'<span class="up-tag">'+esc(e.tipo||'Evento especial')+'</span><h3>'+esc(e.t)+'</h3><p>'+esc(C[st.fc].n)+'</p>'+bdPL(e)
    +'<span class="up-meta">'+DIA[d.getDay()].slice(0,3)+' · '+d.getDate()+' '+MES[d.getMonth()].slice(0,3).toLowerCase()+' · '+fh(e.h)+'</span>'+shBtn(e,st.fc,d)+'</button>'}).join('')
   :'<p class="wk-vazio" style="flex:1">Sem cultos programados esta semana.</p>';
  if(!box._ws){box._ws=1;box.addEventListener('scroll',wkUpdate,{passive:true});addEventListener('resize',wkUpdate);if(window.ResizeObserver)new ResizeObserver(wkUpdate).observe(box)}
@@ -1027,12 +1028,18 @@ function congs(){
  $('#cg').innerHTML=h;
  if(matchMedia('(hover:hover)').matches)$$('.cc').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+x*7+'deg) rotateX('+(-y*7)+'deg) translateY(-3px)'};c.onpointerleave=()=>c.style.transform=''});
 }
-function titulos(){const c=C[st.fc],cp=st.fc!==0;$('#aTit').textContent=cp?'Agenda da congregação':'Calendário da sede';$('#aSub').textContent=cp?c.n:'Programação do Templo Sede.';$('#cNome').textContent=c.n;$('#cLoc').textContent='Localidade: '+(c.b||'Caaporã')+(c.e?' · '+c.e:'')+' · Caaporã – PB';$('#cpage').style.setProperty('--cc',c.cor);$('#semana').style.display='block';$('#wkTitle').textContent='Esta semana';$('#wkSub').textContent='Próximos 7 dias · toque para ver no calendário.';$('#cRota').href=rota(st.fc);const cover=(c.photos||[])[c.cover||0];$('#cFoto').style.backgroundImage=cover?'url("'+cover+'")':'';$('#cFoto').setAttribute('role','img');$('#cFoto').setAttribute('aria-label',cover?'Foto da fachada de '+c.n:'Foto da fachada em breve');$('#cFoto').innerHTML=cover?'':'<span class="placeholder">'+LOGO+'<br>Foto da fachada em breve</span>';$('#bInfo').style.display=can(st.fc)?'':'none';$('#bManage').style.display=can(st.fc)?'':'none';galRender(c);$('#cPessoas').innerHTML=(c.dirigente||c.vice)?'<div class="pess">'+(c.dirigente?'<div><small>Dirigente</small><b>'+esc(c.dirigente)+'</b></div>':'')+(c.vice?'<div><small>Vice-dirigente</small><b>'+esc(c.vice)+'</b></div>':'')+'</div>':'';renderPublicMap();}
-function openC(i){i=C[i]&&C[i].oculta?0:i;st.fc=i;st.ft='all';history.pushState({page:'cong',i},'', '#congregacao-'+i);document.body.classList.add('cp');chips();titulos();hoje();semana();scrollTo({top:0});}
-function goHome(to){st.fc=0;st.ft='all';document.body.classList.remove('cp');chips();titulos();draw();if(location.hash.startsWith('#congregacao-'))history.pushState({page:'home'},'','#congregacoes');if(to)setTimeout(()=>$('#'+to).scrollIntoView({behavior:'smooth'}),30);else scrollTo({top:0});}
+function titulos(){const c=C[st.fc],cp=st.fc!==0;$('#aTit').textContent=cp?'Agenda da congregação':'Calendário da sede';$('#aSub').textContent=cp?c.n:'Programação do Templo Sede.';$('#cNome').textContent=c.n;$('#cLoc').textContent='Localidade: '+(c.b||'Caaporã')+(c.e?' · '+c.e:'')+' · Caaporã – PB';$('#cpage').style.setProperty('--cc',c.cor);$('#semana').style.display='block';$('#wkTitle').textContent='Esta semana';$('#wkSub').textContent='Próximos 7 dias · toque para ver no calendário.';$('#cRota').href=rota(st.fc);{const tc=c.lat!=null&&c.lat!==''&&c.lng!=null&&c.lng!=='',rt=$('#cRotaTop');rt.hidden=!tc;if(tc)rt.href=rota(st.fc);$('#cRota').style.display=tc?'none':''}const cover=(c.photos||[])[c.cover||0];$('#cFoto').style.backgroundImage=cover?'url("'+cover+'")':'';$('#cFoto').setAttribute('role','img');$('#cFoto').setAttribute('aria-label',cover?'Foto da fachada de '+c.n:'Foto da fachada em breve');$('#cFoto').innerHTML=cover?'':'<span class="placeholder">'+LOGO+'<br>Foto da fachada em breve</span>';$('#bInfo').style.display=can(st.fc)?'':'none';$('#bManage').style.display=can(st.fc)?'':'none';galRender(c);$('#cPessoas').innerHTML=(c.dirigente||c.vice)?'<div class="pess">'+(c.dirigente?'<div><small>Dirigente</small><b>'+esc(c.dirigente)+'</b></div>':'')+(c.vice?'<div><small>Vice-dirigente</small><b>'+esc(c.vice)+'</b></div>':'')+'</div>':'';renderPublicMap();}
+function openC(i){i=C[i]&&C[i].oculta?0:i;st.fc=i;st.ft='all';history.pushState({page:'cong',i},'', '#'+slugC(i));document.body.classList.add('cp');chips();titulos();hoje();semana();scrollTo({top:0});}
+function goHome(to){st.fc=0;st.ft='all';document.body.classList.remove('cp');chips();titulos();draw();if(hashCong()>=0)history.pushState({page:'home'},'','#congregacoes');if(to)setTimeout(()=>$('#'+to).scrollIntoView({behavior:'smooth'}),30);else scrollTo({top:0});}
 function go(id){if(id==='inicio'){goHome();return;}if(document.body.classList.contains('cp')&&id!='agenda'){goHome(id)}else if($('#'+id))$('#'+id).scrollIntoView({behavior:'smooth'})}
 window.addEventListener('popstate',e=>{if(e.state?.page==='cong')openCNoHistory(e.state.i);else if(document.body.classList.contains('cp'))goHome();});
 function openCNoHistory(i){st.fc=i;document.body.classList.add('cp');chips();titulos();hoje();semana();scrollTo(0,0)}
+const slugC=i=>{const c=C[i];return i===0?'templo-sede':norm(c&&c.n).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
+function hashCong(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(_){}if(!h)return -1;const m=/^congregacao-(\d+)$/.exec(h);if(m&&C[+m[1]]&&!C[+m[1]].oculta)return +m[1];if(h==='central'||h==='sede')return 0;for(let i=0;i<C.length;i++)if(C[i]&&!C[i].oculta&&slugC(i)===h)return i;return -1}
+function abrirPorHash(){const i=hashCong();if(i<0||CARGA!=='ok'||st.admin)return;if(document.body.classList.contains('cp')&&st.fc===i)return;history.replaceState({page:'cong',i},'');openCNoHistory(i)}
+addEventListener('hashchange',abrirPorHash);
+const linkCong=i=>location.href.split('#')[0]+'#'+slugC(i);
+async function copiarLinkCong(i){const l=linkCong(i);let ok=false;try{await navigator.clipboard.writeText(l);ok=true}catch(_){try{const t=document.createElement('textarea');t.value=l;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(__){}}toast(ok?'Link copiado: '+l:'Copie o link: '+l)}
 /* login */
 const can=c=>st.admin&&(st.own<0||st.own==c);
 function auth(){
@@ -1081,7 +1088,7 @@ function repTxt(ds){
  REPS.forEach(r=>{const o=document.querySelector('#frp option[value='+r+']');if(o)o.textContent=L[r]});
 }
 function eventoForm(id,dt,dup){
- const old=custom.find(x=>x.id==id),tp=dup&&(typeof dup==='object'?dup:custom.find(x=>x.id==dup));const e=old||(tp?{...tp,id:null,data:dt||tp.data}:null)||{c:st.fc,data:dt||key(st.sel),fim:'',h:'19:00',f:'21:00',t:'',tipo:'Culto',obs:'',rep:'once',ate:''};
+ const old=custom.find(x=>x.id==id),tp=dup&&(typeof dup==='object'?dup:custom.find(x=>x.id==dup));const e=old||(tp?{...tp,id:null,data:dt||tp.data}:null)||{c:st.fc,data:dt||key(st.sel),fim:'',h:'19:00',f:'21:00',t:'',tipo:'',obs:'',rep:'once',ate:''};
  const typeList=allTypes().map(t=>'<option value="'+esc(t)+'">').join('');
  $('#dlg').innerHTML='<form class="dd evf" onsubmit="return salvar(event,'+(id||0)+')"><div class="avh"><h3>'+(id?'Editar evento':'Novo evento')+'</h3><button type="button" class="avx" aria-label="Fechar" onclick="$(\'#dlg\').close()">✕</button></div><p class="am0">Eventos de um ou vários dias, com ou sem repetição.</p>'+
  '<section class="avs"><h4>1 · O quê e onde</h4><label for="ft1">Título</label><input id="ft1" required maxlength="60" placeholder="Ex.: Culto de Jovens" value="'+esc(e.t)+'">'+
@@ -1112,7 +1119,7 @@ async function tgl(i){
 function subForm(){
  if(!can(st.fc)||st.sel.getDay()!==0){toast('A substituição é disponível apenas para domingos.');return;}
  const k=key(st.sel),old=substituicoes.find(x=>x.c==st.fc&&x.data===k),base=raw(st.sel,st.fc).find(x=>x.rid||x.substituida)||{};
- $('#dlg').innerHTML='<form class="dd" onsubmit="return salvarSub(event)"><h3>Alterar programação deste domingo</h3><p class="sub">A alteração vale somente para '+st.sel.toLocaleDateString('pt-BR')+'. Os demais domingos continuam com a programação rotativa.</p><label for="stt">Título</label><input id="stt" required maxlength="60" value="'+esc(old?.t||base.t||'')+'"><label for="stp">Tipo</label><input id="stp" required maxlength="40" value="'+esc(old?.tipo||base.tipo||'Culto')+'"><div class="row"><div><label for="sth">Início</label><input id="sth" type="time" required value="'+esc(old?.h||base.h||'19:00')+'"></div><div><label for="stf">Fim</label><input id="stf" type="time" value="'+esc(old?.f||base.f||'21:00')+'"></div></div><div class="ac"><button type="button" class="btn g" onclick="$(\'#dlg\').close()">Cancelar</button><button class="btn">Salvar alteração</button></div></form>';
+ $('#dlg').innerHTML='<form class="dd" onsubmit="return salvarSub(event)"><h3>Alterar programação deste domingo</h3><p class="sub">A alteração vale somente para '+st.sel.toLocaleDateString('pt-BR')+'. Os demais domingos continuam com a programação rotativa.</p><label for="stt">Título</label><input id="stt" required maxlength="60" value="'+esc(old?.t||base.t||'')+'"><label for="stp">Tipo</label><input id="stp" required maxlength="40" value="'+esc(old?.tipo||base.tipo||'Evento especial')+'"><div class="row"><div><label for="sth">Início</label><input id="sth" type="time" required value="'+esc(old?.h||base.h||'19:00')+'"></div><div><label for="stf">Fim</label><input id="stf" type="time" value="'+esc(old?.f||base.f||'21:00')+'"></div></div><div class="ac"><button type="button" class="btn g" onclick="$(\'#dlg\').close()">Cancelar</button><button class="btn">Salvar alteração</button></div></form>';
  $('#dlg').showModal();
 }
 async function salvarSub(e){e.preventDefault();if(!can(st.fc))return false;const data=key(st.sel),o={c:st.fc,data,t:$('#stt').value.trim(),tipo:$('#stp').value.trim(),h:$('#sth').value,f:$('#stf').value||''};try{await rpc('salvar_substituicao',{p_senha:SENHA,p_cong:o.c,p_data:o.data,p_titulo:o.t,p_tipo:o.tipo,p_hora:o.h,p_fim:o.f})}catch(x){erro(x);return false}substituicoes=substituicoes.filter(x=>!(x.c==o.c&&x.data===o.data));substituicoes.push(o);$('#dlg').close();draw();semana();toast('Programação alterada somente neste dia');return false;}
@@ -1121,7 +1128,7 @@ function freqLabel(q,w){const n=+String(q).slice(1),day=DIA[w]||'domingo',ord=(w
 function freqOptions(w,selected){const base=[['all','Toda semana'],['a0','Semana A (alternada)'],['a1','Semana B (alternada)'],['f1','Só na 1ª semana do mês'],['nf','Todas, menos a 1ª semana do mês'],...Array.from({length:5},(_,i)=>['n'+(i+1),freqLabel('n'+(i+1),w)]),['date','Só uma data']];return opts(base,selected);}
 function updateFreqLabels(){const q=$('#rq'),w=$('#rw');if(!q||!w)return;const v=q.value;q.innerHTML=freqOptions(+w.value,v);}
 function ruleForm(id){
- const r=rules.find(x=>x.id==id)||{c:st.fc,w:2,h:'19:00',f:'21:00',t:'',tipo:'Culto',q:'all',date:''};
+ const r=rules.find(x=>x.id==id)||{c:st.fc,w:2,h:'19:00',f:'21:00',t:'',tipo:'',q:'all',date:''};
  $('#dlg').innerHTML='<form class="dd" onsubmit="return salvarRule(event,'+(id||0)+')"><h3>'+(id?'Editar culto fixo':'Novo culto fixo')+'</h3>'+ 
  '<label for="rt">Título</label><input id="rt" required maxlength="60" value="'+esc(r.t)+'">'+
  '<label for="rtp">Tipo de culto</label><select id="rtp">'+opts(allTypes().map(t=>[t,t]),r.tipo||allTypes()[0])+'</select>'+ 
@@ -1298,17 +1305,17 @@ async function saveConfig(keyName,value){await rpc('salvar_config',{p_senha:SENH
 const ADM={tab:'cong',q:'',fc:'all',cg:null,tipos:null,pk:-1,sh:{},hideTimers:{},L:[],av:null,ai:-1};
 const PAL=['#3f62c9','#2f8f6b','#7a5ac8','#a8335a','#c76a2b','#d1478f','#d9ac4f','#2a8fa8','#6d7aa5','#c0392b','#27ae60','#8e44ad','#16a085','#e67e22','#5a6788','#e84393'];
 function admShow(on){document.body.classList.toggle('ap',!!on);if(on)admRender();else admSheetClose()}
-function admTab(t){ADM.tab=t;ADM.cg=null;ADM.sub=null;ADM.cs='ev';ADM.q='';ADM.sh={};ADM.pk=-1;ADM.tipos=null;admRender()}
+function admTab(t){ADM.tab=t;ADM.cg=null;ADM.sub=null;ADM.cs='ev';ADM.q='';ADM.sh={};ADM.pk=-1;ADM.tipos=null;if(t==='hist'){ADM.hist=null;ADM.hf=''}admRender();if(t==='hist')admHistLoad()}
 function admRender(){
  if(!document.body.classList.contains('ap')||!st.admin)return;
- const own=st.own>=0,T=[['cong','Congregações','⛪'],['cult','Cultos','📅']].concat(own?[]:[['avis','Avisos','📣'],['senh','Senhas','🔑']]);
+ const own=st.own>=0,T=[['cong','Congregações','⛪'],['cult','Cultos','📅']].concat(own?[]:[['avis','Avisos','📣'],['hist','Histórico','🕘'],['senh','Senhas','🔑']]);
  if(!T.some(t=>t[0]===ADM.tab))ADM.tab='cong';
  $('#adNav').innerHTML=T.map(t=>'<button class="'+(t[0]===ADM.tab?'on':'')+'" onclick="admTab(\''+t[0]+'\')"><span aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>').join('');
  $('#adWho').textContent=own?C[st.own].n:'Administrador geral';
  const fab=$('#adFab');fab.hidden=!((ADM.tab==='cult'&&ADM.cs!=='fix')||ADM.tab==='avis');fab.onclick=ADM.tab==='avis'?()=>admAviso(-1):admNovoCulto;
  const m=$('#adMain'),y=m.scrollTop;
  if(CARGA!=='ok'){fab.hidden=true;m.innerHTML=CARGA==='erro'?'<div class="ph"><h2>Não consegui carregar os dados</h2><p>A conexão com o banco falhou. Verifique a internet e tente de novo.</p></div><button class="btn" onclick="recarregar(this)">Tentar de novo</button>':'<div class="ph"><h2>Carregando dados…</h2><p>Buscando congregações e cultos. Isso pode levar alguns segundos.</p></div><div class="aload"></div>';return}
- let html;try{html=ADM.tab==='cong'?admC():ADM.tab==='cult'?admCult():ADM.tab==='avis'?admAvis():admSenh()}catch(x){console.error(x);html='<div class="ph"><h2>Algo deu errado nesta tela</h2><p>Mande esta mensagem para o suporte:</p></div><pre class="aerr">'+esc(String(x&&x.stack||x)).slice(0,600)+'</pre><button class="btn" onclick="ADM.cg=null;ADM.sub=null;ADM.cm=null;ADM.cd=null;admRender()">Tentar novamente</button>'}
+ let html;try{html=ADM.tab==='cong'?admC():ADM.tab==='cult'?admCult():ADM.tab==='avis'?admAvis():ADM.tab==='hist'?admHist():admSenh()}catch(x){console.error(x);html='<div class="ph"><h2>Algo deu errado nesta tela</h2><p>Mande esta mensagem para o suporte:</p></div><pre class="aerr">'+esc(String(x&&x.stack||x)).slice(0,600)+'</pre><button class="btn" onclick="ADM.cg=null;ADM.sub=null;ADM.cm=null;ADM.cd=null;admRender()">Tentar novamente</button>'}
  m.innerHTML=html;m.scrollTop=y;
 }
 function admList(){$('#adList').innerHTML=ADM.tab==='cong'?admCL():admCuL()}
@@ -1331,15 +1338,14 @@ function admCL(){const q=norm(ADM.q).trim(),l=ordemCadastros().filter(i=>C[i]).f
 function admEditC(i){
  const c=C[i];st.fc=i;const s=ADM.sub,rl=rules.filter(r=>r.c===i);
  const back=s?'<button class="btn sm g" onclick="adSub(null)">‹ '+esc(c.n)+'</button>':(st.own>=0?'':'<button class="btn sm g" onclick="ADM.cg=null;admRender()">‹ Congregações</button>');
- const top=back+'<div class="ai" style="margin:10px 0 14px;cursor:default">'+cthumb(c)+'<span class="at"><b>'+esc(c.n)+'</b><small>Localidade: '+esc(c.b||'Caaporã')+'</small></span></div>';
+ const top=back+'<div class="ai" style="margin:10px 0 14px;cursor:default">'+cthumb(c)+'<span class="at"><b>'+esc(c.n)+'</b><small>Localidade: '+esc(c.b||'Caaporã')+'</small></span><button type="button" class="btn sm g" onclick="copiarLinkCong('+i+')">🔗 Copiar link</button></div>';
  if(s==='geral')return top+fGeral(c);
  if(s==='dir')return top+fDir(c);
  if(s==='fotos')return top+fFotos(c);
  if(s==='fixos')return top+fFixos(rl);
  if(s==='senha')return top+fSenhaProp(c);
  const ob=(c.obreiros||[]).length,ph=c.photos||[];let aviso='';
- if(i===0&&st.own<0){const d=C.findIndex(x=>x&&x.oculta);if(d>0){const nr=rules.filter(r=>r.c===d).length,ne=custom.filter(e=>e.c===d).length;aviso='<p class="am0">“Central” aparece unificada ao Templo Sede.'+(nr+ne?' Há '+nr+' culto(s) fixo(s) e '+ne+' evento(s) no registro antigo que não aparecem no site. Revise antes de qualquer limpeza no banco.':'')+'</p>'}}
- return top+aviso+'<div class="ag">'
+  return top+aviso+'<div class="ag">'
  +'<div class="bx"><h3>Dados gerais</h3><p>'+esc(c.e||'Endereço não informado')+'<br>'+(c.lat?'Coordenadas definidas':'Sem coordenadas')+'</p><button class="btn sm" onclick="adSub(\'geral\')">Editar dados gerais</button></div>'
  +'<div class="bx"><h3>Dirigente</h3><p><b class="obd">'+esc(c.dirigente||'Dirigente não informado')+'</b>'+(c.vice?'<br>Vice: '+esc(c.vice):'')+'<br>'+ob+' obreiro'+(ob==1?'':'s')+'</p>'+obLista(c)+'<button class="btn sm" onclick="adSub(\'dir\')">Editar dirigente e obreiros</button></div>'
  +'<div class="bx"><h3>Gerenciar fotos</h3>'+(ph.length?'<div class="strip">'+ph.slice(0,5).map(x=>'<img src="'+x+'" alt="">').join('')+'</div>':'<p>Nenhuma foto ainda.</p>')+'<button class="btn sm" onclick="adSub(\'fotos\')">'+(ph.length?'Gerenciar fotos':'+ Adicionar fotos')+'</button></div>'
@@ -1568,6 +1574,20 @@ async function admCriaSalvar(i,b){const n=($('#cpw').value||'').trim(),nome=i<0?
  if(!confirm('Salvar a nova senha para '+nome+'?\n\nA senha anterior deixará de funcionar.'))return;
  b.disabled=true;try{await rpc('definir_senha',{p_senha:SENHA,p_alvo:i,p_nova:n})}catch(x){b.disabled=false;return erro(x)}
  if(i<0){SENHA=n;MASTER=n}else{C[i].senha=n;if(st.own===i)SENHA=n}admSheetClose();pwShow(i);toast('Senha criada para '+nome+'.')}
+async function admHistLoad(){
+ ADM.hist=null;admRender();
+ try{ADM.hist=await rpc('listar_historico',{p_senha:SENHA,p_alvo:(ADM.hf===''||ADM.hf==null)?null:+ADM.hf,p_limite:300})}catch(x){ADM.hist='erro'}
+ admRender()}
+function admHistFiltro(v){ADM.hf=v;admHistLoad()}
+const quemNome=q=>q<0?'Administrador geral':(C[q]?C[q].n:'Congregação '+q);
+function admHist(){
+ const fmt=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Recife'});
+ const sel='<select id="hfil" onchange="admHistFiltro(this.value)" aria-label="Filtrar por congregação"><option value="">Todas as congregações</option>'+ordemCadastros().filter(i=>C[i]).map(i=>'<option value="'+i+'"'+(String(ADM.hf)===String(i)?' selected':'')+'>'+esc(C[i].n)+'</option>').join('')+'</select>';
+ const head='<div class="ph"><h2>Histórico</h2><p>O que foi alterado, por qual acesso e quando. Cada congregação entra com uma senha só: o registro mostra a congregação, não a pessoa.</p></div>'+sel;
+ if(ADM.hist==null)return head+'<div class="aload"></div>';
+ if(ADM.hist==='erro')return head+'<p class="am0">Não consegui carregar o histórico.</p><button class="btn" onclick="admHistLoad()">Tentar de novo</button>';
+ if(!ADM.hist.length)return head+'<p class="am0">Nenhuma alteração registrada ainda.</p>';
+ return head+'<div class="hist">'+ADM.hist.map(h=>'<div class="hi"><b>'+esc(quemNome(h.quem))+'</b> '+esc(h.acao)+((h.alvo!=null&&h.alvo>=0&&h.alvo!==h.quem)?' · <b>'+esc(quemNome(h.alvo))+'</b>':'')+'<small>'+fmt(h.quando)+'</small></div>').join('')+'</div>'}
 function admSenh(){return '<div class="ph"><h2>Senhas</h2><p>Cada cartão mostra a congregação dona da senha. Ao tocar em Mostrar, aparece o botão Copiar e a senha se oculta sozinha em 8 segundos.</p></div><div class="pwg">'+[-1,...ordemCadastros()].map(pwCard).join('')+'</div>'}
 function pwRefresh(i){const e=$('#pw'+(i<0?'g':i));if(e)e.outerHTML=pwCard(i)}
 function pwShow(i){clearTimeout(ADM.hideTimers[i]);ADM.sh[i]=true;pwRefresh(i);ADM.hideTimers[i]=setTimeout(()=>{ADM.sh[i]=false;pwRefresh(i)},8000)}
@@ -1618,8 +1638,9 @@ $('#dlg').addEventListener('close',()=>admRender());
  chips();titulos();draw();congs();renderHomeContent();
  const nt=$('#noticeList');if(nt){nt.addEventListener('scroll',ntUpdate,{passive:true});addEventListener('resize',ntUpdate)}
  const up=$('#upcomingList');if(up){up.addEventListener('scroll',upUpdate,{passive:true});addEventListener('resize',upUpdate)}
- carregar().then(ok=>{if(ok)atualizar()});
+ carregar().then(ok=>{if(ok){atualizar();abrirPorHash()}});
  addEventListener('online',()=>{carregar().then(ok=>{if(ok)atualizar()})});
+ let DIAREF=key(new Date());setInterval(()=>{const k=key(new Date());if(k!==DIAREF){DIAREF=k;try{renderHomeContent();draw();semana()}catch(_){}}},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ultimaCarga>30000)carregar().then(ok=>{if(ok)atualizar()})});
 })();
 </script>
