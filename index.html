@@ -491,6 +491,15 @@ dialog .dd .ac{position:sticky;bottom:0;background:var(--azul);padding:12px 0 4p
 .rota{display:flex;flex-direction:column;gap:10px;margin:0 0 26px;padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04)}.rota[hidden]{display:none!important}
 .rota label{font-weight:700;font-size:.85rem;color:var(--mut)}.rota .ra{display:flex;gap:8px;flex-wrap:wrap}.rota .ra .btn{flex:1 1 180px}
 .rota .rr{display:flex;gap:8px;flex-wrap:wrap;color:var(--mut)}.rota .rs{padding:6px 12px;border-radius:999px;background:rgba(47,123,255,.16)}.rota .rs b{color:#fff;font-size:1.05rem;margin-right:4px}
+/* Banner ampliado */
+#bview{display:none;position:fixed;inset:0;z-index:130;background:rgba(3,6,16,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px;overflow:auto}
+#bview.on{display:flex}
+.bvx{position:relative;width:100%;max-width:900px;margin:auto;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#152246,#0c142b);border:1px solid rgba(217,172,79,.35);box-shadow:0 20px 60px rgba(0,0,0,.6);animation:subir .22s ease-out}
+.bvx img{display:block;width:100%;max-height:calc(100vh - 190px);object-fit:contain;background:#000}
+.bvi{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}.bvi small{color:var(--ouro);font-weight:800;font-size:.8rem}.bvi>b{font:700 1.3rem 'Outfit',sans-serif;color:var(--ouro2)}
+.bva{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}.bva .btn{min-width:120px}
+.bvc{position:absolute;top:10px;right:10px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);color:#fff;font-size:1.1rem;cursor:pointer}
+@media(max-width:560px){#bview{padding:10px}.bva .btn{flex:1}}
 /* ===== AJUSTES v3 · cores, obreiros, avisos, senhas, calendário ===== */
 .btn.sm{color:#2a1d03;font-weight:700}
 .btn.g.sm{color:var(--tx)}.btn.r.sm{color:#fff}
@@ -519,6 +528,7 @@ dialog .dd .ac{position:sticky;bottom:0;background:var(--azul);padding:12px 0 4p
 .avup{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;padding:12px;border:1.5px dashed var(--ouro);border-radius:14px;background:rgba(217,172,79,.07);color:var(--ouro2)!important;cursor:pointer;text-align:center}
 .avup img{width:100%;max-height:170px;object-fit:cover;border-radius:10px}.avup b{font-size:1.6rem;line-height:1}
 .avon{margin-top:12px!important;min-height:44px}
+.aload{height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:aload 1.1s linear infinite}@keyframes aload{from{background-position:-50% 0}to{background-position:150% 0}}
 .pwv{display:flex;gap:8px;align-items:stretch}.pwv code{flex:1;min-width:0}.pwv .pwc{flex:none;min-height:0}
 .acal{grid-column:1/-1;margin-top:10px}
 .ach{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -568,7 +578,7 @@ select optgroup{color:#f4dc9c;font-weight:700}
 }
 /* ===== AJUSTES v5 · banner e convidados do dia ===== */
 .bdp{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:.82rem;color:var(--mut)}.bdp b{color:var(--tx);font-weight:700}
-.dbn{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin:0 0 8px;background:rgba(0,0,0,.2)}
+.dbn{cursor:zoom-in;display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin:0 0 8px;background:rgba(0,0,0,.2)}
 .upcoming-card .upb{display:block;width:calc(100% + 24px);margin:-14px -12px 10px;aspect-ratio:16/9;object-fit:cover;border-radius:18px 18px 0 0;background:rgba(0,0,0,.2)}
 @media(min-width:701px){.upcoming-card .upb{width:calc(100% + 36px);margin:-18px -18px 12px}}
 .upcoming-card.hb{border-color:rgba(217,172,79,.55)}
@@ -578,7 +588,7 @@ select optgroup{color:#f4dc9c;font-weight:700}
 .cdg{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:701px){.cdg{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
 .cdc{display:flex;flex-direction:column;text-align:left;width:100%;padding:0;overflow:hidden;border-radius:18px;border:1px solid rgba(217,172,79,.35);border-top:4px solid var(--k);background:linear-gradient(145deg,rgba(21,34,70,.92),rgba(12,20,43,.95));color:var(--tx);cursor:pointer}
-.cdc img{display:block;width:100%;max-height:360px;object-fit:contain;background:rgba(0,0,0,.25)}
+.cdc img{cursor:zoom-in;display:block;width:100%;max-height:360px;object-fit:contain;background:rgba(0,0,0,.25)}
 .cdi{display:flex;flex-direction:column;gap:3px;padding:12px 14px}.cdi small{color:var(--ouro);font-weight:800;font-size:.76rem}.cdi b{font:700 1.05rem 'Outfit',sans-serif;color:var(--ouro2)}
 .acb{display:block;width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin:0 0 8px;background:rgba(0,0,0,.2)}
 .tpdb{margin:10px 0;padding:12px;border:1px solid rgba(217,172,79,.4);border-radius:14px;background:rgba(217,172,79,.08)}.tpdb p{margin:0 0 8px;font-size:.88rem}
@@ -718,7 +728,7 @@ dialog .dd .ac{position:static!important;background:none!important;padding:14px 
 
 <footer><span class="lg" style="display:inline-block;width:34px;height:34px" id="fl"></span><br>Assembleia de Deus · Caaporã – PB<br>Agenda conectada ao banco de dados da Assembleia de Deus.</footer>
 
-<dialog id="dlg"></dialog><dialog class="map-full" id="mapFull"><h2>Definir local no mapa</h2><p>Arraste o marcador ou toque no ponto exato. Também pode buscar um endereço.</p><div class="row"><input id="mapSearch" placeholder="Buscar endereço ou local"><button class="btn" onclick="searchMap()">Buscar</button></div><div id="pickMap"></div><input id="mapLink" placeholder="Ou cole um link do Google Maps"><div class="row"><button class="btn g" onclick="closeMapPicker()">Cancelar</button><button class="btn" onclick="confirmMapPicker()">Confirmar local</button></div></dialog><div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="btn">Fechar ✕</button><button class="gar p" type="button" aria-label="Anterior" onclick="event.stopPropagation();lbMove(-1)">‹</button><button class="gar n" type="button" aria-label="Próxima" onclick="event.stopPropagation();lbMove(1)">›</button><img id="lightImg" alt="Foto ampliada"></div>
+<dialog id="dlg"></dialog><dialog class="map-full" id="mapFull"><h2>Definir local no mapa</h2><p>Arraste o marcador ou toque no ponto exato. Também pode buscar um endereço.</p><div class="row"><input id="mapSearch" placeholder="Buscar endereço ou local"><button class="btn" onclick="searchMap()">Buscar</button></div><div id="pickMap"></div><input id="mapLink" placeholder="Ou cole um link do Google Maps"><div class="row"><button class="btn g" onclick="closeMapPicker()">Cancelar</button><button class="btn" onclick="confirmMapPicker()">Confirmar local</button></div></dialog><div id="bview" onclick="fecharBanner()"></div><div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="btn">Fechar ✕</button><button class="gar p" type="button" aria-label="Anterior" onclick="event.stopPropagation();lbMove(-1)">‹</button><button class="gar n" type="button" aria-label="Próxima" onclick="event.stopPropagation();lbMove(1)">›</button><img id="lightImg" alt="Foto ampliada"></div>
 <div id="adm"><header class="ah"><span class="lg"></span><div class="at"><b>Assembleia de Deus</b><small id="adWho"></small></div><button class="btn sm g" onclick="admShow(false);goHome()">Ver site</button><button class="btn sm" onclick="auth()">Sair</button></header><div class="ab"><main id="adMain"></main><nav id="adNav" aria-label="Seções do painel"></nav></div><button class="afab" id="adFab" hidden aria-label="Adicionar">+</button><div id="adSheet"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -786,6 +796,7 @@ async function admUp(src,pasta,estrito){
 }
 let BDTENT=0;
 let CACHEUSADO=false;
+let CARGA='carregando';
 async function sbGetC(t){
  try{const j=await sbGet(t);try{localStorage.setItem('adc:'+t,JSON.stringify(j))}catch(_){}return j}
  catch(e){let c=null;try{c=localStorage.getItem('adc:'+t)}catch(_){}if(c){try{const j=JSON.parse(c);CACHEUSADO=true;return j}catch(_){}}throw e}
@@ -793,8 +804,8 @@ async function sbGetC(t){
 async function carregarBD(){
  const de=key(new Date(Date.now()-30*864e5));
  try{
-  const bl=await sbGet('config?select=chave,valor&chave=gte.'+encodeURIComponent('bd:'+de)+'&chave=lt.'+encodeURIComponent('bd;')),nb={};
-  (bl||[]).forEach(x=>{if(!x.valor)return;try{const v=JSON.parse(x.valor),k=String(x.chave).split('#')[1];if(k&&(v.b||v.p||v.l))nb[k]=v}catch(_){}});
+  const bl=await sbGet('config?select=chave,valor&chave=like.'+encodeURIComponent('bd:*')),nb={};
+  (bl||[]).forEach(x=>{if(!x.valor||String(x.chave).slice(3,13)<de)return;try{const v=JSON.parse(x.valor),k=String(x.chave).split('#')[1];if(k&&(v.b||v.p||v.l))nb[k]=v}catch(_){}});
   BD=nb;BDTENT=0;try{localStorage.setItem('adc:bd',JSON.stringify(nb))}catch(_){}return true;
  }catch(_){
   let tem=false;if(!Object.keys(BD).length){try{const c=JSON.parse(localStorage.getItem('adc:bd')||'null');if(c){BD=c;tem=true}}catch(_){}}
@@ -844,12 +855,16 @@ async function carregar(){
   unificarSede();
   ultimaCarga=CACHEUSADO?0:Date.now();
   if(CACHEUSADO)toast('Sem conexão. Mostrando a última programação salva.');
-  if(st.admin&&st.own<0)await carregarSenhas();
- }catch(e){toast('Sem conexão com o banco. Mostrando dados de exemplo.');return false}
+  CARGA='ok';
+  if(st.admin&&st.own<0){try{await carregarSenhas()}catch(_){}}
+ }catch(e){if(CARGA!=='ok')CARGA='erro';toast('Sem conexão com o banco. Mostrando dados de exemplo.');try{admRender()}catch(_){}return false}
  return true;
 }
 async function carregarSenhas(){const l=await rpc('listar_senhas',{p_senha:SENHA});l.forEach(x=>{if(x.cong_id<0)MASTER=x.senha;else if(C[x.cong_id])C[x.cong_id].senha=x.senha})}
-function atualizar(){chips();titulos();draw();congs();renderHomeContent()}
+function atualizar(){[chips,titulos,draw,congs,renderHomeContent].forEach(f=>{try{f()}catch(x){console.error(x)}});admAtualizar()}
+function admAtualizar(){if(!document.body.classList.contains('ap'))return;const sh=$('#adSheet'),a=document.activeElement;
+ if(sh&&sh.classList.contains('on'))return;if(ADM.sub||ADM.tipos||(a&&$('#adMain').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='search'))return;admRender()}
+function recarregar(b){if(b){b.disabled=true;b.textContent='Carregando…'}CARGA='carregando';admRender();carregar().then(ok=>{if(ok)atualizar();else admRender()})}
 async function salvarCong(i,extra){const c=C[i];await rpc('salvar_congregacao',{p_cong:i,p_senha:SENHA,p_d:{n:c.n,b:c.b,e:c.e,lat:c.lat==null?'':c.lat,lng:c.lng==null?'':c.lng,photos:c.photos||[],cover:c.cover||0,dirigente:c.dirigente||'',vice:c.vice||'',...(extra||{})}})}
 const save=()=>{if(can(st.fc))salvarCong(st.fc).catch(erro);return true};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2300)}
@@ -915,7 +930,7 @@ function day(){
  $('#dl').innerHTML=es.length?'<ol class="tl">'+es.map(e=>{
   rows.push(e);const i=rows.length-1;
   const b=!can(st.fc)?'':e.substituida?'<button class="m" onclick="subForm()">Alterar este dia</button><button class="m" onclick="voltarPadrao()">Voltar ao padrão</button>':e.rid&&String(rules.find(r=>r.id==e.rid)?.q||'').startsWith('n')?'<button class="m" onclick="ruleForm('+e.rid+')">Editar regra</button><button class="m" onclick="subForm()">Alterar só este dia</button>'+cx(i):e.id?'<button class="m" onclick="eventoForm('+e.id+')">Editar</button><button class="m" onclick="del('+e.id+')">Excluir</button>'+(e.rep&&e.rep!='once'?cx(i):''):'<button class="m" onclick="ruleForm('+e.rid+')">Editar culto fixo</button>'+cx(i);
-  return '<li class="'+(e.x?'x':'')+'" style="--c:'+ecor(e)+'">'+(e.bd&&e.bd.b?'<img class="dbn" src="'+e.bd.b+'" alt="Banner: '+esc(e.t)+'" loading="lazy">':'')+'<time>'+fh(e.h)+'<small>às '+fh(e.f||'21:00')+'</small></time><h4>'+esc(e.t)+'</h4>'+bdPL(e)+'<p class="sub">'+(e.tipo?'<span class="tag tg" style="--k:'+ecor(e)+'"><i></i>'+esc(e.tipo)+'</span> ':'')+(e.x?'<span class="tag cx">Cancelado</span> ':'')+(e.substituida?'<span class="tag">Alterado</span> ':'')+(e.rep&&e.rep!='once'?'<span class="tag">Repete</span> ':'')+(e.fim?'<span class="tag">Dia '+(Math.round((d0(e.data,d)-0)/86400000)+1)+' de '+(Math.round((d0(e.data,new Date(e.fim+'T00:00'))-0)/86400000)+1)+'</span> ':'')+esc(e.obs||'')+'</p><div class="ac">'+b+'</div></li>';
+  return '<li class="'+(e.x?'x':'')+'" style="--c:'+ecor(e)+'">'+(e.bd&&e.bd.b?'<img class="dbn" src="'+e.bd.b+'" alt="Banner: '+esc(e.t)+'" loading="lazy" role="button" tabindex="0" title="Ampliar banner" onclick="verBanner(\''+bvReg(e,d,st.fc,1)+'\')" onkeydown="if(event.key===\'Enter\')this.click()">':'')+'<time>'+fh(e.h)+'<small>às '+fh(e.f||'21:00')+'</small></time><h4>'+esc(e.t)+'</h4>'+bdPL(e)+'<p class="sub">'+(e.tipo?'<span class="tag tg" style="--k:'+ecor(e)+'"><i></i>'+esc(e.tipo)+'</span> ':'')+(e.x?'<span class="tag cx">Cancelado</span> ':'')+(e.substituida?'<span class="tag">Alterado</span> ':'')+(e.rep&&e.rep!='once'?'<span class="tag">Repete</span> ':'')+(e.fim?'<span class="tag">Dia '+(Math.round((d0(e.data,d)-0)/86400000)+1)+' de '+(Math.round((d0(e.data,new Date(e.fim+'T00:00'))-0)/86400000)+1)+'</span> ':'')+esc(e.obs||'')+'</p><div class="ac">'+b+'</div></li>';
  }).join('')+'</ol>':'<div class="vz">Nenhuma programação neste dia.'+(can(st.fc)?'<br>Use “Adicionar neste dia” para criar.':'')+'</div>';
  const sd=$('#dia');if(sd.animate)sd.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
 }
@@ -944,6 +959,15 @@ function fixos(){
 function pick(n){st.sel=new Date(st.y,st.m,n);draw()}
 function mv(k){st.m+=k;if(st.m<0){st.m=11;st.y--}if(st.m>11){st.m=0;st.y++}st.sel=new Date(st.y,st.m,1);draw(k)}
 function hoje(){const n=new Date(),k=(n.getFullYear()*12+n.getMonth())-(st.y*12+st.m);st.y=n.getFullYear();st.m=n.getMonth();st.sel=n;draw(k||1)}
+const BVM={};
+function bvReg(e,d,c,noCal){BVM[e.k]={e,d:new Date(d),c,noCal:!!noCal};return e.k}
+function verBanner(k){const o=BVM[k];if(!o)return;const {e,d,c}=o,b=e.bd||{},bv=$('#bview');
+ bv.innerHTML='<div class="bvx" role="dialog" aria-modal="true" aria-label="Banner ampliado" onclick="event.stopPropagation()"><button type="button" class="bvc" aria-label="Fechar" onclick="fecharBanner()">✕</button>'+(b.b?'<img src="'+b.b+'" alt="Banner: '+esc(e.t)+'">':'')
+  +'<div class="bvi"><small>'+DIA[d.getDay()]+' · '+fmtDate(d)+(e.h?' · '+fh(e.h):'')+(C[c]?' · '+esc(C[c].n):'')+'</small><b>'+esc(e.t)+'</b>'+bdPL(e)
+  +'<div class="bva">'+(o.noCal?'':'<button type="button" class="btn g sm" onclick="fecharBanner();goTo(new Date('+d.getFullYear()+','+d.getMonth()+','+d.getDate()+'))">Ver no calendário</button>')+'<button type="button" class="btn sm" onclick="fecharBanner()">Fechar</button></div></div></div>';
+ bv.classList.add('on');document.documentElement.style.overflow='hidden';const x=bv.querySelector('.bvc');if(x)x.focus()}
+function fecharBanner(){const bv=$('#bview');if(!bv.classList.contains('on'))return;bv.classList.remove('on');bv.innerHTML='';document.documentElement.style.overflow=''}
+addEventListener('keydown',e=>{if(e.key==='Escape')fecharBanner()});
 function goTo(d){st.y=d.getFullYear();st.m=d.getMonth();st.sel=d;draw();$('#dia').scrollIntoView({behavior:'smooth',block:'start'})}
 function chips(){
  st.q='';const q=$('#q');if(q)q.value='';
@@ -980,7 +1004,7 @@ function wkUpdate(){
 function cDest(){const box=$('#cDest');if(!box)return;const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes()),l=[];
  for(let i=0;i<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);raw(d,st.fc).filter(e=>!e.x&&e.bd&&(i>0||(e.f||'21:00')>=hm)&&(i<7||false)).forEach(e=>l.push({e,d}))}
  l.sort((a,b)=>(a.e.bd.b?0:1)-(b.e.bd.b?0:1)||a.d-b.d);
- box.hidden=!l.length;box.innerHTML=l.length?'<h2 class="cdt">Em destaque</h2><div class="cdg">'+l.map(({e,d})=>'<button type="button" class="cdc'+(e.bd.b?'':' nb')+'" style="--k:'+ecor(e)+'" onclick="goTo(new Date('+d.getFullYear()+','+d.getMonth()+','+d.getDate()+'))">'+(e.bd.b?'<img src="'+e.bd.b+'" alt="Banner: '+esc(e.t)+'" loading="lazy">':'')+'<span class="cdi"><small>'+DIA[d.getDay()]+' · '+fmtDate(d)+' · '+fh(e.h)+'</small><b>'+esc(e.t)+'</b>'+bdPL(e)+'</span></button>').join('')+'</div>':''}
+ box.hidden=!l.length;box.innerHTML=l.length?'<h2 class="cdt">Em destaque</h2><div class="cdg">'+l.map(({e,d})=>'<button type="button" class="cdc'+(e.bd.b?'':' nb')+'" style="--k:'+ecor(e)+'" onclick="'+(e.bd.b?'verBanner(\''+bvReg(e,d,st.fc)+'\')':'goTo(new Date('+d.getFullYear()+','+d.getMonth()+','+d.getDate()+'))')+'">'+(e.bd.b?'<img src="'+e.bd.b+'" alt="Banner: '+esc(e.t)+'" loading="lazy">':'')+'<span class="cdi"><small>'+DIA[d.getDay()]+' · '+fmtDate(d)+' · '+fh(e.h)+'</small><b>'+esc(e.t)+'</b>'+bdPL(e)+'</span></button>').join('')+'</div>':''}
 
 /* congregações */
 function ordem(){
@@ -1021,7 +1045,7 @@ function ui(){
  $('#bAuth').textContent=st.admin?'Sair':'Entrar';
  $('#bAdmin').style.display=st.admin?'':'none';
  $('#who').textContent=st.admin?(st.own<0?'Administrador':C[st.own].n):'';
- titulos();draw();congs();renderHomeContent();admShow(st.admin);
+ [titulos,draw,congs,renderHomeContent].forEach(f=>{try{f()}catch(x){console.error(x)}});admShow(st.admin);
 }
 function voltarAdmin(){if(st.admin)admShow(true)}
 function filtra(t){st.ft=st.ft==t?'all':t;draw()}
@@ -1274,6 +1298,7 @@ function admRender(){
  $('#adWho').textContent=own?C[st.own].n:'Administrador geral';
  const fab=$('#adFab');fab.hidden=!((ADM.tab==='cult'&&ADM.cs!=='fix')||ADM.tab==='avis');fab.onclick=ADM.tab==='avis'?()=>admAviso(-1):admNovoCulto;
  const m=$('#adMain'),y=m.scrollTop;
+ if(CARGA!=='ok'){fab.hidden=true;m.innerHTML=CARGA==='erro'?'<div class="ph"><h2>Não consegui carregar os dados</h2><p>A conexão com o banco falhou. Verifique a internet e tente de novo.</p></div><button class="btn" onclick="recarregar(this)">Tentar de novo</button>':'<div class="ph"><h2>Carregando dados…</h2><p>Buscando congregações e cultos. Isso pode levar alguns segundos.</p></div><div class="aload"></div>';return}
  let html;try{html=ADM.tab==='cong'?admC():ADM.tab==='cult'?admCult():ADM.tab==='avis'?admAvis():admSenh()}catch(x){console.error(x);html='<div class="ph"><h2>Algo deu errado nesta tela</h2><p>Mande esta mensagem para o suporte:</p></div><pre class="aerr">'+esc(String(x&&x.stack||x)).slice(0,600)+'</pre><button class="btn" onclick="ADM.cg=null;ADM.sub=null;ADM.cm=null;ADM.cd=null;admRender()">Tentar novamente</button>'}
  m.innerHTML=html;m.scrollTop=y;
 }
