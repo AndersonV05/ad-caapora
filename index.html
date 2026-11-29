@@ -583,13 +583,6 @@ select optgroup{color:#f4dc9c;font-weight:700}
 @media(min-width:701px){.upcoming-card .upb{width:calc(100% + 36px);margin:-18px -18px 12px}}
 .upcoming-card.hb{border-color:rgba(217,172,79,.55)}
 .upcoming-card .bdp{font-size:.76rem}
-#cDest{margin:18px 0 0}#cDest[hidden]{display:none}
-.cdt{margin:0 0 10px;font:700 1.25rem 'Outfit',sans-serif}
-.cdg{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:701px){.cdg{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
-.cdc{display:flex;flex-direction:column;text-align:left;width:100%;padding:0;overflow:hidden;border-radius:18px;border:1px solid rgba(217,172,79,.35);border-top:4px solid var(--k);background:linear-gradient(145deg,rgba(21,34,70,.92),rgba(12,20,43,.95));color:var(--tx);cursor:pointer}
-.cdc img{cursor:zoom-in;display:block;width:100%;max-height:360px;object-fit:contain;background:rgba(0,0,0,.25)}
-.cdi{display:flex;flex-direction:column;gap:3px;padding:12px 14px}.cdi small{color:var(--ouro);font-weight:800;font-size:.76rem}.cdi b{font:700 1.05rem 'Outfit',sans-serif;color:var(--ouro2)}
 .acb{display:block;width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin:0 0 8px;background:rgba(0,0,0,.2)}
 .tpdb{margin:10px 0;padding:12px;border:1px solid rgba(217,172,79,.4);border-radius:14px;background:rgba(217,172,79,.08)}.tpdb p{margin:0 0 8px;font-size:.88rem}
 /* ===== AJUSTES v6 · rota, formulários, carrossel de avisos, próximos cultos ===== */
@@ -648,6 +641,8 @@ dialog .dd .ac{position:static!important;background:none!important;padding:14px 
 #offline[hidden]{display:none}
 .rota-top{display:flex;width:100%;max-width:520px;margin:14px 0 6px;font-size:1.08rem;min-height:56px;gap:8px}
 .rota-top[hidden]{display:none}
+#cAvisos[hidden]{display:none!important}#cpage section.s.cp-sec#cAvisos{padding:18px 0 22px}
+#cAvList .notice-card.nb img{max-height:480px;object-fit:contain;background:rgba(0,0,0,.25)}
 .hist{display:grid;gap:8px;margin-top:12px}
 .hi{border:1px solid var(--line);background:var(--vidro);border-radius:14px;padding:10px 12px;line-height:1.4}
 .hi small{display:block;color:var(--mut);margin-top:2px}
@@ -681,7 +676,7 @@ dialog .dd .ac{position:static!important;background:none!important;padding:14px 
 
 <section class="home-content" id="homeContent">
  <section class="s home-block" id="homeAvisos">
-  <div class="sh"><div><h2>Avisos da igreja</h2><p>Comunicados e informações importantes.</p></div></div>
+  <div class="sh"><div><h2>Avisos</h2><p>Comunicados e informações importantes.</p></div></div>
   <div class="nt-wrap"><button class="up-arrow prev nt-ar" id="ntPrev" type="button" aria-label="Aviso anterior" onclick="ntScroll(-1)">‹</button><div class="notice-grid" id="noticeList"><div class="vz">Nenhum aviso publicado no momento.</div></div><button class="up-arrow next nt-ar" id="ntNext" type="button" aria-label="Próximo aviso" onclick="ntScroll(1)">›</button></div><div class="up-dots nt-dots" id="ntDots" aria-hidden="true"></div><p class="nt-hint" id="ntHint" hidden>Arraste para o lado para ver mais avisos ›</p>
  </section>
  <section class="s home-block" id="homeProximos">
@@ -695,9 +690,9 @@ dialog .dd .ac{position:static!important;background:none!important;padding:14px 
 <div id="cpage"><div class="cpi">
  <button class="btn sm g cback" onclick="goHome('congs')">‹ Todas as congregações</button>
  <h1 id="cNome"></h1><p id="cLoc"></p><a class="btn rota-top" id="cRotaTop" target="_blank" rel="noopener" hidden>📍 Como chegar</a><div id="cPessoas"></div>
+ <section class="s cp-sec" id="cAvisos" hidden><div class="sh"><div><h2>Avisos</h2></div></div><div class="notice-grid" id="cAvList"></div></section>
  <div class="foto" id="cFoto">Foto da fachada em breve</div>
  <div class="ac" style="margin:0"><a class="btn" id="cRota" target="_blank" rel="noopener">Como chegar</a><button class="btn g" onclick="verObreiros()">Ver obreiros</button><button class="btn g adm-b" id="bInfo" style="display:none" onclick="abrirAdm('geral')">Editar dados</button><button class="btn adm-b" id="bManage" style="display:none" onclick="$('#agenda').scrollIntoView({behavior:'smooth'});">Gerenciar cultos</button></div>
- <div id="cDest" hidden></div>
  <section class="s cp-sec" id="semana"><div class="sh"><div><h2 id="wkTitle">Esta semana</h2><p id="wkSub">Próximos 7 dias.</p></div></div><div class="up-wrap"><button class="up-arrow prev" id="wkPrev" type="button" aria-label="Cultos anteriores" onclick="wkScroll(-1)">‹</button><div class="upcoming-grid" id="wk" role="list"></div><button class="up-arrow next" id="wkNext" type="button" aria-label="Próximos cultos" onclick="wkScroll(1)">›</button></div><div class="up-dots" id="wkDots" aria-hidden="true"></div></section>
 </div></div>
 
@@ -835,7 +830,7 @@ async function shareCulto(ev,k){
 async function carregar(){
  CACHEUSADO=false;
  try{
-  const [cs,rg,ev,cn,ob,cf,su]=await Promise.all(['congregacoes?select=*&order=id','regras?select=*&order=id','eventos?select=*&order=data','cancelamentos?select=*','obreiros?select=*&order=id','config?select=*&chave=not.like.bd:*','substituicoes?select=*&order=data'].map(sbGetC));
+  const [cs,rg,ev,cn,ob,cf,su,avs]=await Promise.all(['congregacoes?select=*&order=id','regras?select=*&order=id','eventos?select=*&order=data','cancelamentos?select=*','obreiros?select=*&order=id','config?select=*&chave=not.like.bd:*','substituicoes?select=*&order=data','avisos?select=*&order=cong_id,ordem'].map(sbGetC));
   const sn=C.map(c=>c&&c.senha);C.length=0;
   cs.forEach(c=>{C[c.id]={n:c.nome,b:c.bairro,e:c.endereco||'',cor:c.cor,lat:c.lat,lng:c.lng,photos:c.fotos||[],cover:c.capa||0,dirigente:c.dirigente||'',vice:c.vice||'',setor:Math.min(3,Math.max(1,Number(c.setor)||1)),obreiros:[],senha:sn[c.id]}});
   rules=rg.map(r=>({id:r.id,c:r.cong_id,w:r.dia_semana,h:r.hora||'',f:r.fim||'',t:r.titulo,tipo:r.tipo||'',q:r.padrao,date:r.data||''}));
@@ -845,7 +840,7 @@ async function carregar(){
   ob.forEach(o=>{if(C[o.cong_id])C[o.cong_id].obreiros.push({nome:o.nome,funcao:o.funcao})});
   const sa=cf.find(x=>x.chave==='semana_a');if(sa&&sa.valor)REF=new Date(sa.valor+'T00:00');
   const ct=cf.find(x=>x.chave==='tipos_culto');if(ct&&ct.valor){ADM.tz=ct.valor;try{const z=JSON.parse(ct.valor);if(Array.isArray(z)){savedTypes=z.map(x=>x.nome).filter(Boolean);typeColors={...TC};TALIAS={};z.forEach(x=>{if(x.nome&&x.cor)typeColors[x.nome]=x.cor;(x.antigos||[]).forEach(a=>{if(a&&a!==x.nome)TALIAS[a]=x.nome})});}}catch(_){}}
-  const av=cf.find(x=>x.chave==='avisos');if(av&&av.valor){try{notices=JSON.parse(av.valor)||[];}catch(_){notices=[];}}
+  notices=(avs||[]).map(avMap);
   await carregarBD();
   rules.forEach(r=>{r._o=r.t+'\u0001'+r.tipo});custom.forEach(e=>{e._o=e.t+'\u0001'+e.tipo});
   try{rules.forEach(r=>{r.t=REN(r.t);r.tipo=tA(r.tipo)});custom.forEach(e=>{e.t=REN(e.t);e.tipo=tA(e.tipo)});substituicoes.forEach(x=>{x.t=REN(x.t);x.tipo=tA(x.tipo)});
@@ -871,8 +866,6 @@ async function migrarFotos(){
    const novas=[];for(const x of c.photos)novas.push(/^data:/.test(x)?await admUp(x,'ft',true):x);
    c.photos=novas;await salvarCong(i);n++}
   if(n){toast('Fotos de '+n+' congregação(ões) movidas para o armazenamento.');try{congs();titulos()}catch(_){}}
-  const pend=notices.filter(a=>/^data:/.test(a.banner||''));
-  if(pend.length){for(const a of pend)a.banner=await admUp(a.banner,'av',true);await saveConfig('avisos',JSON.stringify(notices));toast('Imagens de '+pend.length+' aviso(s) movidas para o armazenamento.');try{renderHomeContent()}catch(_){}}
  }catch(x){console.warn('Migração de fotos falhou',x)}
 }
 async function salvarCong(i,extra){const c=C[i];await rpc('salvar_congregacao',{p_cong:i,p_senha:SENHA,p_d:{n:c.n,b:c.b,e:c.e,lat:c.lat==null?'':c.lat,lng:c.lng==null?'':c.lng,photos:c.photos||[],cover:c.cover||0,dirigente:c.dirigente||'',vice:c.vice||'',...(extra||{})}})}
@@ -998,8 +991,9 @@ function semana(){
   :'<p class="wk-vazio" style="flex:1">Sem cultos programados esta semana.</p>';
  if(!box._ws){box._ws=1;box.addEventListener('scroll',wkUpdate,{passive:true});addEventListener('resize',wkUpdate);if(window.ResizeObserver)new ResizeObserver(wkUpdate).observe(box)}
  box.scrollLeft=0;wkUpdate();
- cDest();
+ cAvisos();
 }
+function cAvisos(){const box=$('#cAvisos'),l=$('#cAvList');if(!box||!l)return;const a=avAtivos(st.fc);box.hidden=!a.length;l.innerHTML=a.map(noticeHtml).join('')}
 function wkScroll(dir){const g=$('#wk');if(g)g.scrollBy({left:dir*g.clientWidth*.8,behavior:'smooth'})}
 function wkUpdate(){
  const g=$('#wk'),dt=$('#wkDots');if(!g||!dt)return;
@@ -1011,11 +1005,6 @@ function wkUpdate(){
  const pv=$('#wkPrev'),nx=$('#wkNext');
  if(pv&&nx){pv.classList.toggle('off',!ov);nx.classList.toggle('off',!ov);pv.disabled=g.scrollLeft<=4;nx.disabled=g.scrollLeft>=g.scrollWidth-g.clientWidth-4}
 }
-function cDest(){const box=$('#cDest');if(!box)return;const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes()),l=[];
- for(let i=0;i<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);raw(d,st.fc).filter(e=>!e.x&&e.bd&&(i>0||(e.f||'21:00')>=hm)&&(i<7||false)).forEach(e=>l.push({e,d}))}
- l.sort((a,b)=>(a.e.bd.b?0:1)-(b.e.bd.b?0:1)||a.d-b.d);
- box.hidden=!l.length;box.innerHTML=l.length?'<h2 class="cdt">Em destaque</h2><div class="cdg">'+l.map(({e,d})=>'<button type="button" class="cdc'+(e.bd.b?'':' nb')+'" style="--k:'+ecor(e)+'" onclick="'+(e.bd.b?'verBanner(\''+bvReg(e,d,st.fc)+'\')':'goTo(new Date('+d.getFullYear()+','+d.getMonth()+','+d.getDate()+'))')+'">'+(e.bd.b?'<img src="'+e.bd.b+'" alt="Banner: '+esc(e.t)+'" loading="lazy">':'')+'<span class="cdi"><small>'+DIA[d.getDay()]+' · '+fmtDate(d)+' · '+fh(e.h)+'</small><b>'+esc(e.t)+'</b>'+bdPL(e)+'</span></button>').join('')+'</div>':''}
-
 /* congregações */
 function ordem(){
  const l=C.map((c,i)=>i).filter(i=>i>0&&C[i]&&!C[i].oculta);
@@ -1277,7 +1266,7 @@ function openLightbox(i){const c=C[st.fc];if(!c.photos?.[i])return;LB=i;$('#ligh
 function fmtDate(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','');}
 function renderHomeContent(){
  const nl=$('#noticeList'),ul=$('#upcomingList');
- if(nl){const now=key(new Date());const active=(notices||[]).filter(n=>n.ativo!==false&&(!n.data||n.data<=now)&&(!n.ate||n.ate>=now));nl.innerHTML=active.length?active.map(noticeHtml).join(''):'<div class="vz">Nenhum aviso publicado no momento.</div>';nl.classList.toggle('car',active.length>1);nl.scrollLeft=0;ntUpdate();}
+ if(nl){const now=key(new Date());const active=avAtivos(0);nl.innerHTML=active.length?active.map(noticeHtml).join(''):'<div class="vz">Nenhum aviso publicado no momento.</div>';nl.classList.toggle('car',active.length>1);nl.scrollLeft=0;ntUpdate();}
  if(ul){const base=new Date(),hm=pad(base.getHours())+':'+pad(base.getMinutes());base.setHours(0,0,0,0);const list=[];for(let k=0;k<35&&(k<7||list.length<8);k++){const d=new Date(base);d.setDate(base.getDate()+k);C.forEach((c,i)=>c.oculta||raw(d,i).filter(e=>!e.x&&(k>0||(e.f||'21:00')>=hm)).forEach(e=>list.push({...e,date:new Date(d),cong:i})));}const w7=new Date(base);w7.setDate(base.getDate()+7);const sc=e=>e.date<w7&&e.bd?(e.bd.b?0:1):2;list.sort((a,b)=>sc(a)-sc(b)||a.date-b.date||a.h.localeCompare(b.h));const chosen=list.slice(0,8);ul.innerHTML=chosen.length?chosen.map(e=>'<button class="upcoming-card'+(e.bd&&e.bd.b?' hb':'')+'" role="listitem" onclick="openUpcoming('+e.cong+',\''+key(e.date)+'\')" style="--event-color:'+ecor(e)+'">'+(e.bd&&e.bd.b?'<img class="upb" src="'+e.bd.b+'" alt="Banner: '+esc(e.t)+'" loading="lazy">':'<span class="upb upx" aria-hidden="true"><small>'+DIA[e.date.getDay()].slice(0,3)+'</small><b>'+e.date.getDate()+'</b><small>'+MES[e.date.getMonth()].slice(0,3)+'</small><em>'+fh(e.h)+'</em></span>')+'<span class="up-tag">'+esc(e.tipo)+'</span><h3>'+esc(e.t)+'</h3><p>'+esc(C[e.cong].n)+'</p>'+bdPL(e)+'<span class="up-meta">'+DIA[e.date.getDay()].slice(0,3)+' · '+e.date.getDate()+' '+MES[e.date.getMonth()].slice(0,3).toLowerCase()+' · '+fh(e.h)+'</span>'+shBtn(e,e.cong,e.date)+'</button>').join(''):'<div class="vz">Não há cultos futuros cadastrados.</div>';upUpdate();}
 }
 function ntScroll(dir){const g=$('#noticeList');if(!g)return;const c=g.querySelector('.notice-card');g.scrollBy({left:dir*((c?c.offsetWidth:g.clientWidth*.8)+12),behavior:'smooth'})}
@@ -1308,7 +1297,7 @@ function admShow(on){document.body.classList.toggle('ap',!!on);if(on)admRender()
 function admTab(t){ADM.tab=t;ADM.cg=null;ADM.sub=null;ADM.cs='ev';ADM.q='';ADM.sh={};ADM.pk=-1;ADM.tipos=null;if(t==='hist'){ADM.hist=null;ADM.hf=''}admRender();if(t==='hist')admHistLoad()}
 function admRender(){
  if(!document.body.classList.contains('ap')||!st.admin)return;
- const own=st.own>=0,T=[['cong','Congregações','⛪'],['cult','Cultos','📅']].concat(own?[]:[['avis','Avisos','📣'],['hist','Histórico','🕘'],['senh','Senhas','🔑']]);
+ const own=st.own>=0,T=[['cong','Congregações','⛪'],['cult','Cultos','📅'],['avis','Avisos','📣']].concat(own?[]:[['hist','Histórico','🕘'],['senh','Senhas','🔑']]);
  if(!T.some(t=>t[0]===ADM.tab))ADM.tab='cong';
  $('#adNav').innerHTML=T.map(t=>'<button class="'+(t[0]===ADM.tab?'on':'')+'" onclick="admTab(\''+t[0]+'\')"><span aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>').join('');
  $('#adWho').textContent=own?C[st.own].n:'Administrador geral';
@@ -1480,63 +1469,85 @@ function admFix(){const w=r=>r.q=='date'&&r.date?new Date(r.date+'T00:00').getDa
   return '<details><summary>'+esc(C[i].n)+' ('+rl.length+')</summary><div class="ak">'+(rl.map(r=>'<p><b>'+DIA[w(r)].slice(0,3)+' '+fh(r.h||'')+'</b>'+esc(r.t)+'</p>').join('')||'<p>Nenhum culto fixo.</p>')+'<button class="btn sm" onclick="ADM.tab=\'cong\';ADM.cg='+i+';ADM.sub=\'fixos\';admRender()">Gerenciar cultos fixos</button></div></details>'}).join('')
  +(st.own<0?'<h3 style="margin-top:22px">Semana A (cultos alternados)</h3><div class="sc"><div class="at"><small>Início da “Semana A” (uma quarta-feira)</small><input id="adRef" type="date" value="'+key(REF)+'"></div><button class="btn sm" onclick="admRef()">Salvar</button></div>':'')}
 /* Avisos */
+const avMap=a=>({id:a.id,c:a.cong_id,titulo:a.titulo||'',texto:a.texto||'',banner:a.banner||'',formato:a.formato||'texto',data:a.data||'',ate:a.ate||'',ativo:a.ativo!==false,ordem:a.ordem||0,alcance:a.alcance==='todas'?'todas':'local'});
+function avAtivos(c){const now=key(new Date());return (notices||[]).filter(n=>(n.c===c||(c!==0&&n.c===0&&n.alcance==='todas'))&&n.ativo!==false&&(!n.data||n.data<=now)&&(!n.ate||n.ate>=now)).sort((a,b)=>((a.c===c?1:0)-(b.c===c?1:0))||a.ordem-b.ordem)}
 function noticeHtml(n){const f=n.formato||'texto',img=n.banner?'<img src="'+n.banner+'" alt="'+esc(n.titulo||'Aviso')+'" loading="lazy" decoding="async">':'';
  if(f==='banner'&&img)return '<article class="notice-card nb">'+img+'</article>';
  if(f==='banner_texto'&&img)return '<article class="notice-card nb">'+img+'<div class="nbt"><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto).replace(/\n/g,'<br>')+'</p>'+(n.data?'<span class="notice-date">Publicado em '+fmtDate(new Date(n.data+'T00:00'))+'</span>':'')+'</div></article>';
  return '<article class="notice-card"><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto).replace(/\n/g,'<br>')+'</p>'+(n.data?'<span class="notice-date">Publicado em '+fmtDate(new Date(n.data+'T00:00'))+'</span>':'')+'</article>'}
-function admPend(){return notices.filter(n=>/^data:/.test(n.banner||'')).length+Object.keys(BD).filter(k=>/^data:/.test((BD[k]||{}).b||'')).length}
+function admPend(){return Object.keys(BD).filter(k=>/^data:/.test((BD[k]||{}).b||'')).length}
 async function admMigrar(b){
- const L=notices.map(n=>({...n})),pa=L.filter(n=>/^data:/.test(n.banner||'')),pb=Object.keys(BD).filter(k=>/^data:/.test((BD[k]||{}).b||'')),tot=pa.length+pb.length;
+ const pa=[],pb=Object.keys(BD).filter(k=>/^data:/.test((BD[k]||{}).b||'')),tot=pa.length+pb.length;
  if(!tot||!confirm('Enviar '+tot+' imagem(ns) antiga(s) para o armazenamento de imagens?\n\nNada some do site; ele só fica mais leve.'))return;
  b.disabled=true;let ok=0;
  try{
   for(const k of pb){const v={...BD[k]};v.b=await admUp(v.b,'bd',true);const dt=k.split('|')[1];await rpc('salvar_banner',{p_senha:SENHA,p_cong:+k.split('|')[0],p_chave:'bd:'+dt+'#'+k,p_valor:JSON.stringify(v)});BD[k]=v;b.textContent='Enviando '+(++ok)+'/'+tot+'…'}
-  if(pa.length){for(const n of pa){n.banner=await admUp(n.banner,'av',true);b.textContent='Enviando '+(++ok)+'/'+tot+'…'}await saveConfig('avisos',JSON.stringify(L));notices=L}
   toast('Imagens otimizadas.');
  }catch(x){erro(x)}
  try{draw();semana();renderHomeContent()}catch(_){}admRender();
 }
+function avCong(){return st.own>=0?st.own:(C[ADM.ac]?ADM.ac:0)}
+function avSimples(){return st.own>0}
+function avLista(){const c=avCong();return notices.filter(n=>n.c===c).sort((a,b)=>a.ordem-b.ordem)}
+function admAvCong(v){ADM.ac=+v;admRender()}
+async function avGravar(n){return await rpc('salvar_aviso',{p_senha:SENHA,p_av:{id:n.id||'',c:n.c,titulo:n.titulo||'',texto:n.texto||'',banner:n.banner||'',formato:n.formato||'texto',data:n.data||'',ate:n.ate||'',ativo:n.ativo!==false,alcance:n.c===0&&n.alcance==='todas'?'todas':'local'}})}
+function avAtualizou(msg){renderHomeContent();try{cAvisos()}catch(_){}admRender();if(msg)toast(msg)}
 function admAvis(){
- const rows=notices.map((n,i)=>{
+ const L=avLista(),c=avCong();
+ const rows=L.map((n,i)=>{
   const thumb=n.banner?'<img class="ath" src="'+n.banner+'" alt="" loading="lazy">':'<span class="ath notice-thumb-empty" aria-hidden="true">Aa</span>';
   const hk=key(new Date()),status=n.ativo===false?'Desativado':(n.ate&&n.ate<hk)?'Expirado':(n.data&&n.data>hk)?'Agendado':'Ativo';
   const end=n.ate?'Termina em '+fmtDate(new Date(n.ate+'T00:00')):'Sem término definido';
   return '<div class="notice-admin-item">'+thumb+
-   '<button class="notice-admin-edit" type="button" onclick="admAviso('+i+')"><span class="at"><b>'+esc(n.titulo||'Sem título')+'</b><small>'+status+' · '+end+'</small></span><span class="ar">Editar ›</span></button>'+
+   '<button class="notice-admin-edit" type="button" onclick="admAviso('+i+')"><span class="at"><b>'+esc(n.titulo||'Sem título')+'</b><small>'+status+' · '+end+(n.alcance==='todas'?' · Todas as congregações':'')+'</small></span><span class="ar">Editar ›</span></button>'+
    '<label class="notice-switch" title="Ativar ou desativar aviso"><input type="checkbox" '+(n.ativo!==false?'checked':'')+' onchange="admAvToggle('+i+',this.checked)"><span></span><small>'+(n.ativo===false?'Desativado':'Ativo')+'</small></label>'+
-   '<div class="notice-order"><button type="button" class="btn sm g" '+(i===0?'disabled':'')+' onclick="admAvMove('+i+',-1)" aria-label="Subir aviso">↑</button><button type="button" class="btn sm g" '+(i===notices.length-1?'disabled':'')+' onclick="admAvMove('+i+',1)" aria-label="Descer aviso">↓</button></div></div>';
+   '<div class="notice-order"><button type="button" class="btn sm g" '+(i===0?'disabled':'')+' onclick="admAvMove('+i+',-1)" aria-label="Subir aviso">↑</button><button type="button" class="btn sm g" '+(i===L.length-1?'disabled':'')+' onclick="admAvMove('+i+',1)" aria-label="Descer aviso">↓</button></div></div>';
  }).join('');
+ const sel=st.own<0?'<select id="avcSel" onchange="admAvCong(this.value)" aria-label="Congregação dos avisos">'+ordemCadastros().filter(i=>C[i]&&!C[i].oculta).map(i=>'<option value="'+i+'"'+(i===c?' selected':'')+'>'+esc(C[i].n)+(i===0?' (aparece também no início do site)':'')+'</option>').join('')+'</select>':'';
+ const sub=c===0?'Avisos do Templo Sede: aparecem no início do site e no topo da página do Templo Sede. Cada aviso pode valer só para a sede ou para todas as congregações.':'Aparecem no topo da página da congregação e somem sozinhos depois da data final.';
  const np=admPend();
- return '<h2>Avisos</h2><p class="am0">Organize a ordem de exibição, altere o status direto na lista ou edite um aviso.</p>'+(np?'<div class="tpdb"><p><b>'+np+' imagem'+(np==1?'':'ns')+'</b> '+(np==1?'antiga ainda está guardada':'antigas ainda estão guardadas')+' dentro do banco e '+(np==1?'deixa':'deixam')+' o site mais pesado. Envie '+(np==1?'para o armazenamento':'para o armazenamento')+' de imagens para o site abrir mais rápido.</p><button type="button" class="btn sm" onclick="admMigrar(this)">Otimizar imagens antigas</button></div>':'')+
+ return '<h2>Avisos</h2><p class="am0">'+sub+'</p>'+sel+(np&&st.own<0?'<div class="tpdb"><p><b>'+np+' imagem'+(np==1?'':'ns')+'</b> '+(np==1?'antiga ainda está guardada':'antigas ainda estão guardadas')+' dentro do banco e '+(np==1?'deixa':'deixam')+' o site mais pesado.</p><button type="button" class="btn sm" onclick="admMigrar(this)">Otimizar imagens antigas</button></div>':'')+
  (rows||'<p class="am0">Nenhum aviso cadastrado. Toque no + para criar.</p>');
 }
-async function admAvPersist(L,msg){
- try{await saveConfig('avisos',JSON.stringify(L))}catch(x){return erro(x)}
- notices=L;renderHomeContent();admRender();if(msg)toast(msg);
-}
 async function admAvToggle(i,on){
- const L=notices.map(n=>({...n}));if(!L[i])return;L[i].ativo=!!on;
- await admAvPersist(L,on?'Aviso ativado.':'Aviso desativado.');
+ const n=avLista()[i];if(!n)return;const v={...n,ativo:!!on};
+ try{await avGravar(v)}catch(x){admRender();return erro(x)}
+ n.ativo=!!on;avAtualizou(on?'Aviso ativado.':'Aviso desativado.');
 }
 async function admAvMove(i,dir){
- const j=i+dir;if(j<0||j>=notices.length)return;
- const L=notices.slice();[L[i],L[j]]=[L[j],L[i]];
- await admAvPersist(L,'Ordem dos avisos atualizada.');
+ const L=avLista(),j=i+dir;if(j<0||j>=L.length)return;
+ [L[i],L[j]]=[L[j],L[i]];
+ try{await rpc('ordenar_avisos',{p_senha:SENHA,p_cong:avCong(),p_ids:L.map(n=>n.id)})}catch(x){return erro(x)}
+ L.forEach((n,k)=>n.ordem=k);avAtualizou('Ordem dos avisos atualizada.');
 }
-function admAviso(i){const n=i>=0?{...notices[i]}:{id:Date.now(),formato:'banner_texto',titulo:'',texto:'',banner:'',data:key(new Date()),ate:'',ativo:true};n.formato=n.formato||'texto';ADM.av=n;ADM.ai=i;admAvForm()}
+function admAviso(i){const sp=avSimples(),fim=new Date();fim.setDate(fim.getDate()+7);
+ const n=i>=0?{...avLista()[i]}:{id:null,c:avCong(),formato:sp?'texto':'banner_texto',titulo:'',texto:'',banner:'',data:key(new Date()),ate:sp?key(fim):'',ativo:true,alcance:'local'};
+ n.formato=n.formato||'texto';ADM.av=n;ADM.ai=i;admAvForm()}
 function admAvRead(){const n=ADM.av,v=id=>$('#'+id);if(v('avT'))n.titulo=v('avT').value.trim();if(v('avX'))n.texto=v('avX').value.trim();if(v('avD'))n.data=v('avD').value;if(v('avE'))n.ate=v('avE').value;if(v('avA'))n.ativo=v('avA').checked}
+function admAlc(v){admAvRead();ADM.av.alcance=v;admAvForm()}
 function admFmt(f){admAvRead();ADM.av.formato=f;admAvForm()}
 function admAvForm(){const n=ADM.av,f=n.formato,B=f!=='texto',T=f!=='banner';
+ if(avSimples())return admAvFormSimples();
  admSheet('<div class="avh"><h3>'+(ADM.ai>=0?'Editar aviso':'Novo aviso')+'</h3><button type="button" class="avx" aria-label="Fechar" onclick="admSheetClose()">✕</button></div>'
  +'<section class="avs"><h4>1 · Formato</h4><div class="seg" role="radiogroup" aria-label="Formato do aviso">'+[['banner_texto','Banner + texto'],['banner','Só banner'],['texto','Só texto']].map(x=>'<button type="button" role="radio" aria-checked="'+(f===x[0])+'" class="'+(f===x[0]?'on':'')+'" onclick="admFmt(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></section>'
  +'<section class="avs"><h4>2 · Conteúdo</h4><label for="avT">Título'+(T?'':' (só para você identificar)')+'</label><input id="avT" maxlength="80" placeholder="Ex.: Santa Ceia no domingo" value="'+esc(n.titulo)+'" oninput="admAvPreview()">'
  +(T?'<label for="avX">Texto</label><textarea id="avX" rows="4" maxlength="500" placeholder="Escreva o aviso…" oninput="admAvPreview()">'+esc(n.texto)+'</textarea>':'')
  +(B?'<label>Banner (JPG, PNG ou WebP)</label><label class="avup" for="avF">'+(n.banner?'<img src="'+n.banner+'" alt="Banner selecionado"><span>Trocar imagem</span>':'<b>＋</b><span>Escolher imagem do banner</span>')+'</label><input id="avF" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="admBanner(this)">':'')
  +'</section>'
+ +(n.c===0?'<section class="avs"><h4>Para quem vale?</h4><div class="seg" role="radiogroup" aria-label="Para quem vale o aviso">'+[['local','Só o Templo Sede'],['todas','Todas as congregações']].map(x=>'<button type="button" role="radio" aria-checked="'+((n.alcance||'local')===x[0])+'" class="'+((n.alcance||'local')===x[0]?'on':'')+'" onclick="admAlc(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div><p class="am0" style="margin-top:6px">'+(n.alcance==='todas'?'Aparece no início do site e no topo da página de todas as congregações.':'Aparece no início do site e no topo da página do Templo Sede.')+'</p></section>':'')
  +'<section class="avs"><h4>3 · Exibição</h4><div class="row"><div><label for="avD">Publicação</label><input id="avD" type="date" value="'+(n.data||'')+'" oninput="admAvPreview()"></div><div><label for="avE">Exibir até (opcional)</label><input id="avE" type="date" value="'+(n.ate||'')+'" oninput="admAvPreview()"></div></div>'
  +'<label class="avon notice-switch"><input id="avA" type="checkbox"'+(n.ativo!==false?' checked':'')+' onchange="admAvPreview();this.parentNode.querySelector(\'small\').textContent=this.checked?\'Aviso ativo (visível no site)\':\'Aviso desativado (oculto no site)\'"><span></span><small>'+(n.ativo!==false?'Aviso ativo (visível no site)':'Aviso desativado (oculto no site)')+'</small></label></section>'
  +'<section class="avs"><h4>Pré-visualização no site</h4><div id="avPreview" class="notice-preview">'+noticeHtml(n)+'</div></section>'
  +'<div class="sv">'+(ADM.ai>=0?'<button type="button" class="btn r" onclick="admAvDel()">Excluir</button>':'<button type="button" class="btn g" onclick="admSheetClose()">Cancelar</button>')+'<button type="button" class="btn" style="flex:1" onclick="admAvSave()">Salvar aviso</button></div>');
+}
+function admAvFormSimples(){const n=ADM.av;
+ admSheet('<div class="avh"><h3>'+(ADM.ai>=0?'Editar aviso':'Novo aviso')+'</h3><button type="button" class="avx" aria-label="Fechar" onclick="admSheetClose()">✕</button></div>'
+ +'<section class="avs"><label for="avT">Título</label><input id="avT" maxlength="80" placeholder="Ex.: Santa Ceia no domingo" value="'+esc(n.titulo)+'" oninput="admAvPreview()">'
+ +'<label for="avX">Texto</label><textarea id="avX" rows="4" maxlength="500" placeholder="Escreva o aviso…" oninput="admAvPreview()">'+esc(n.texto)+'</textarea>'
+ +'<label for="avE">Mostrar até</label><input id="avE" type="date" min="'+key(new Date())+'" value="'+(n.ate||'')+'" oninput="admAvPreview()"><p class="am0" style="margin-top:6px">O aviso some sozinho no dia seguinte.</p>'
+ +'<label class="avon notice-switch"><input id="avA" type="checkbox"'+(n.ativo!==false?' checked':'')+' onchange="this.parentNode.querySelector(\'small\').textContent=this.checked?\'Aviso ativo (visível no site)\':\'Aviso desativado (oculto no site)\'"><span></span><small>'+(n.ativo!==false?'Aviso ativo (visível no site)':'Aviso desativado (oculto no site)')+'</small></label></section>'
+ +'<section class="avs"><h4>Como vai aparecer</h4><div id="avPreview" class="notice-preview">'+noticeHtml(n)+'</div></section>'
+ +'<div class="sv">'+(ADM.ai>=0?'<button type="button" class="btn r" onclick="admAvDel()">Excluir</button>':'<button type="button" class="btn g" onclick="admSheetClose()">Cancelar</button>')+'<button type="button" class="btn" style="flex:1" onclick="admAvSave(this)">Salvar aviso</button></div>');
 }
 function admAvPreview(){admAvRead();const box=$('#avPreview');if(box)box.innerHTML=noticeHtml(ADM.av)}
 function admImg(file,mx,qq){mx=mx||1600;qq=qq||.86;return new Promise((ok,no)=>{
@@ -1546,20 +1557,25 @@ function admImg(file,mx,qq){mx=mx||1600;qq=qq||.86;return new Promise((ok,no)=>{
  im.onload=()=>{const s=Math.min(1,mx/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',qq))};
  im.onerror=()=>no(new Error('Não foi possível ler a imagem.'));im.src=u})}
 async function admBanner(inp){const f=inp.files&&inp.files[0];if(!f)return;admAvRead();try{ADM.av.banner=await admImg(f);admAvForm()}catch(x){toast(x.message)}}
-async function admAvSave(){admAvRead();const n=ADM.av,f=n.formato,B=f!=='texto',T=f!=='banner';
+async function admAvSave(b){admAvRead();const n=ADM.av,f=n.formato,B=f!=='texto',T=f!=='banner';
  if(B&&!n.banner){toast('Envie a imagem do banner.');return}
- if(T&&!n.texto){toast('Escreva o texto do aviso.');return}
  if(T&&!n.titulo){toast('Informe o título do aviso.');return}
+ if(T&&!n.texto){toast('Escreva o texto do aviso.');return}
+ if(avSimples()&&!n.ate){toast('Escolha até quando o aviso aparece.');return}
  if(n.ate&&n.data&&n.ate<n.data){toast('A data final não pode ser anterior à publicação.');return}
  if(!B)n.banner='';if(!T)n.texto='';
- if(n.banner&&/^data:/.test(n.banner)){toast('Enviando imagem…');n.banner=await admUp(n.banner,'av')}
- const L=notices.slice();if(ADM.ai>=0)L[ADM.ai]=n;else L.unshift(n);
- try{await saveConfig('avisos',JSON.stringify(L))}catch(x){return erro(x)}
- notices=L;admSheetClose();renderHomeContent();admRender();toast('Aviso salvo.');
+ if(b){b.disabled=true;b.textContent='Salvando…'}
+ try{
+  if(n.banner&&/^data:/.test(n.banner)){toast('Enviando imagem…');n.banner=await admUp(n.banner,'av')}
+  const id=await avGravar(n);
+  if(n.id){const o=notices.find(x=>x.id==n.id);if(o)Object.assign(o,n)}
+  else{const L=avLista();notices.push({...n,id,ordem:(L.length?Math.min(...L.map(x=>x.ordem)):1)-1})}
+ }catch(x){if(b){b.disabled=false;b.textContent='Salvar aviso'}return erro(x)}
+ admSheetClose();avAtualizou('Aviso salvo.');
 }
-async function admAvDel(){if(!confirm('Excluir este aviso?'))return;const L=notices.filter((_,i)=>i!==ADM.ai);
- try{await saveConfig('avisos',JSON.stringify(L))}catch(x){return erro(x)}
- notices=L;admSheetClose();renderHomeContent();admRender();toast('Aviso excluído.');
+async function admAvDel(){if(!confirm('Excluir este aviso?'))return;const n=ADM.av;
+ try{await rpc('excluir_aviso',{p_senha:SENHA,p_id:n.id})}catch(x){return erro(x)}
+ notices=notices.filter(x=>x.id!=n.id);admSheetClose();avAtualizou('Aviso excluído.');
 }
 /* Senhas */
 const admPw=i=>i<0?MASTER:(C[i].senha||'');
