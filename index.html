@@ -1031,9 +1031,22 @@ const linkCong=i=>location.href.split('#')[0]+'#'+slugC(i);
 async function copiarLinkCong(i){const l=linkCong(i);let ok=false;try{await navigator.clipboard.writeText(l);ok=true}catch(_){try{const t=document.createElement('textarea');t.value=l;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(__){}}toast(ok?'Link copiado: '+l:'Copie o link: '+l)}
 /* login */
 const can=c=>st.admin&&(st.own<0||st.own==c);
+/* login lembrado neste aparelho: vale por SESS_H horas ou SESS_N aberturas do site, o que vier primeiro */
+const SESS_K='ad_sess',SESS_H=12,SESS_N=10;
+const sessLer=()=>{try{const v=JSON.parse(localStorage.getItem(SESS_K)||'null');return v&&typeof v.p==='string'&&typeof v.i==='number'?v:null}catch(_){return null}};
+const sessGravar=v=>{try{localStorage.setItem(SESS_K,JSON.stringify(v))}catch(_){}};
+const sessLimpar=()=>{try{localStorage.removeItem(SESS_K)}catch(_){}};
+const sessAtualiza=()=>{const v=sessLer();if(v&&SENHA){v.p=SENHA;sessGravar(v)}};
+function admReset(){ADM.tab='cong';ADM.cg=null;ADM.sub=null;ADM.cs='ev';ADM.q='';ADM.sh={};ADM.pk=-1;ADM.tipos=null}
+async function sessRestaurar(){const v=sessLer();if(!v)return false;
+ if(Date.now()>(v.exp||0)||(v.n||0)>=SESS_N||(v.i>=0&&!C[v.i])){sessLimpar();return false}
+ try{if(!(await rpc('login',{p_cong:v.i,p_senha:v.p}))){sessLimpar();return false}}catch(_){return false}
+ v.n=(v.n||0)+1;sessGravar(v);SENHA=v.p;st.admin=true;st.own=v.i;admReset();
+ if(v.i>=0){C[v.i].senha=v.p;ADM.cg=v.i;st.fc=v.i}else{try{await carregarSenhas()}catch(_){}migrarFotos()}
+ ui();admRender();return true}
 function auth(){
- if(st.admin){st.admin=false;st.own=-1;SENHA=null;MASTER='';C.forEach(c=>{c.senha=undefined});ui();toast('Você saiu');return}
- $('#dlg').innerHTML='<form class="dd" onsubmit="return entrar(event)"><h3>Entrar</h3><p style="color:var(--mut);margin:0">Acesso para editar a programação.</p><label for="lc">Acesso</label><select id="lc"><option value="-1">Administrador geral</option>'+ordemCadastros().map(i=>'<option value="'+i+'">'+esc(C[i].n)+'</option>').join('')+'</select><label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password"><p class="er" id="le"></p><div class="ac"><button type="button" class="btn g" onclick="$(\'#dlg\').close()">Cancelar</button><button class="btn">Entrar</button></div></form>';
+ if(st.admin){sessLimpar();st.admin=false;st.own=-1;SENHA=null;MASTER='';C.forEach(c=>{c.senha=undefined});ui();toast('Você saiu');return}
+ $('#dlg').innerHTML='<form class="dd" onsubmit="return entrar(event)"><h3>Entrar</h3><p style="color:var(--mut);margin:0">Acesso para editar a programação.</p><label for="lc">Acesso</label><select id="lc"><option value="-1">Administrador geral</option>'+ordemCadastros().map(i=>'<option value="'+i+'">'+esc(C[i].n)+'</option>').join('')+'</select><label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password"><label class="lkeep" style="display:flex;align-items:center;gap:8px;margin:12px 0 0;font-weight:600"><input id="lk" type="checkbox" checked style="width:auto;min-height:0"> Manter conectado neste aparelho (até '+SESS_H+' h ou '+SESS_N+' aberturas)</label><p class="er" id="le"></p><div class="ac"><button type="button" class="btn g" onclick="$(\'#dlg\').close()">Cancelar</button><button class="btn">Entrar</button></div></form>';
  $('#dlg').showModal();
 }
 async function entrar(e){
@@ -1041,9 +1054,10 @@ async function entrar(e){
  $('#le').textContent='Verificando…';
  try{
   if(!(await rpc('login',{p_cong:i,p_senha:p}))){$('#le').textContent='Senha incorreta.';return false}
-  SENHA=p;st.admin=true;st.own=i;if(i>=0)C[i].senha=p;else{await carregarSenhas();migrarFotos()}
+  SENHA=p;st.admin=true;st.own=i;admReset();if(i>=0)C[i].senha=p;else{await carregarSenhas();migrarFotos()}
+  if($('#lk')&&$('#lk').checked)sessGravar({i,p,exp:Date.now()+SESS_H*36e5,n:0});else sessLimpar()
  }catch(x){$('#le').textContent=x&&/Muitas tentativas/.test(x.message)?x.message:'Não foi possível entrar. Verifique a conexão.';return false}
- $('#dlg').close();ui();if(i>=0){ADM.tab='cong';ADM.cg=i;st.fc=i;admRender();}toast(i<0?'Bem-vindo, administrador':'Bem-vindo, '+C[i].n);return false;
+ $('#dlg').close();ui();if(i>=0){ADM.tab='cong';ADM.cg=i;st.fc=i}admRender();toast(i<0?'Bem-vindo, administrador':'Bem-vindo, '+C[i].n);return false;
 }
 function ui(){
  document.body.classList.toggle('in',st.admin);if(st.admin){document.body.classList.remove('cp');st.fc=0;history.pushState({page:'home'},'','#congregacoes');}
@@ -1305,6 +1319,7 @@ function admRender(){
  const m=$('#adMain'),y=m.scrollTop;
  if(CARGA!=='ok'){fab.hidden=true;m.innerHTML=CARGA==='erro'?'<div class="ph"><h2>Não consegui carregar os dados</h2><p>A conexão com o banco falhou. Verifique a internet e tente de novo.</p></div><button class="btn" onclick="recarregar(this)">Tentar de novo</button>':'<div class="ph"><h2>Carregando dados…</h2><p>Buscando congregações e cultos. Isso pode levar alguns segundos.</p></div><div class="aload"></div>';return}
  let html;try{html=ADM.tab==='cong'?admC():ADM.tab==='cult'?admCult():ADM.tab==='avis'?admAvis():ADM.tab==='hist'?admHist():admSenh()}catch(x){console.error(x);html='<div class="ph"><h2>Algo deu errado nesta tela</h2><p>Mande esta mensagem para o suporte:</p></div><pre class="aerr">'+esc(String(x&&x.stack||x)).slice(0,600)+'</pre><button class="btn" onclick="ADM.cg=null;ADM.sub=null;ADM.cm=null;ADM.cd=null;admRender()">Tentar novamente</button>'}
+ if(!String(html||'').trim())html='<div class="ph"><h2>Nada para mostrar</h2><p>Toque em recarregar para buscar os dados de novo.</p></div><button class="btn" onclick="recarregar(this)">Recarregar</button>';
  m.innerHTML=html;m.scrollTop=y;
 }
 function admList(){$('#adList').innerHTML=ADM.tab==='cong'?admCL():admCuL()}
@@ -1367,7 +1382,7 @@ function fFixos(rl){const w=r=>r.q=='date'&&r.date?new Date(r.date+'T00:00').get
 function fSenhaProp(c){return '<div class="ph"><h2>Minha senha</h2><p>Senha de acesso desta congregação.</p></div><label for="gp">Nova senha</label><input id="gp" maxlength="40" value="'+esc(c.senha||'')+'"><div class="sv"><button class="btn" style="flex:1" onclick="salvarSenhaProp(this)">Salvar senha</button></div>'}
 async function salvarSenhaProp(b){const c=C[st.fc],n=$('#gp').value.trim();if(!n){toast('A senha não pode ficar vazia.');return}if(n===c.senha){adSub(null);return}
  if(!confirm('Trocar a senha? A senha anterior deixará de funcionar.'))return;
- await busy(b,async()=>{try{await rpc('definir_senha',{p_senha:SENHA,p_alvo:st.fc,p_nova:n})}catch(x){return erro(x)}c.senha=n;SENHA=n;toast('Senha alterada');adSub(null)})}
+ await busy(b,async()=>{try{await rpc('definir_senha',{p_senha:SENHA,p_alvo:st.fc,p_nova:n})}catch(x){return erro(x)}c.senha=n;SENHA=n;sessAtualiza();toast('Senha alterada');adSub(null)})}
 /* Seletor compacto de congregação */
 function admPickC(){const l=ordem(),cur=String(ADM.fc);
  const ch=(v,n,cor)=>'<button type="button" class="pkc'+(cur===String(v)?' on':'')+'" data-n="'+esc(norm(n))+'" onclick="ADM.fc=\''+v+'\';admSheetClose();admRender()"><i style="background:'+cor+'"></i>'+esc(n)+'</button>';
@@ -1589,7 +1604,7 @@ async function admCriaSalvar(i,b){const n=($('#cpw').value||'').trim(),nome=i<0?
  if(n===admPw(i)){toast('Essa já é a senha atual.');return}
  if(!confirm('Salvar a nova senha para '+nome+'?\n\nA senha anterior deixará de funcionar.'))return;
  b.disabled=true;try{await rpc('definir_senha',{p_senha:SENHA,p_alvo:i,p_nova:n})}catch(x){b.disabled=false;return erro(x)}
- if(i<0){SENHA=n;MASTER=n}else{C[i].senha=n;if(st.own===i)SENHA=n}admSheetClose();pwShow(i);toast('Senha criada para '+nome+'.')}
+ if(i<0){SENHA=n;MASTER=n;sessAtualiza()}else{C[i].senha=n;if(st.own===i){SENHA=n;sessAtualiza()}}admSheetClose();pwShow(i);toast('Senha criada para '+nome+'.')}
 async function admHistLoad(){
  ADM.hist=null;admRender();
  try{ADM.hist=await rpc('listar_historico',{p_senha:SENHA,p_alvo:(ADM.hf===''||ADM.hf==null)?null:+ADM.hf,p_limite:300})}catch(x){ADM.hist='erro'}
@@ -1615,7 +1630,7 @@ async function admGera(i){const nome=i<0?'o administrador geral':C[i].n;
  if(!confirm('Gerar nova senha para '+nome+'?\n\nA senha anterior deixará de funcionar assim que a nova for salva.'))return;
  const al='ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(8)),n=[...r].map(x=>al[x%al.length]).join('');
  try{await rpc('definir_senha',{p_senha:SENHA,p_alvo:i,p_nova:n})}catch(x){return erro(x)}
- if(i<0){SENHA=n;MASTER=n}else C[i].senha=n;pwShow(i);toast('Nova senha gerada para '+nome+'.')}
+ if(i<0){SENHA=n;MASTER=n;sessAtualiza()}else C[i].senha=n;pwShow(i);toast('Nova senha gerada para '+nome+'.')}
 async function admRef(){const r=$('#adRef').value;if(!r)return;try{await rpc('salvar_config',{p_senha:SENHA,p_chave:'semana_a',p_valor:r})}catch(x){return erro(x)}REF=new Date(r+'T00:00');draw();toast('Semana A salva.')}
 $('#dlg').addEventListener('close',()=>admRender());
 
@@ -1654,7 +1669,7 @@ $('#dlg').addEventListener('close',()=>admRender());
  chips();titulos();draw();congs();renderHomeContent();
  const nt=$('#noticeList');if(nt){nt.addEventListener('scroll',ntUpdate,{passive:true});addEventListener('resize',ntUpdate)}
  const up=$('#upcomingList');if(up){up.addEventListener('scroll',upUpdate,{passive:true});addEventListener('resize',upUpdate)}
- carregar().then(ok=>{if(ok){atualizar();abrirPorHash()}});
+ carregar().then(async ok=>{if(ok){atualizar();let rs=false;try{rs=await sessRestaurar()}catch(x){console.error(x)}if(!rs)abrirPorHash()}});
  addEventListener('online',()=>{carregar().then(ok=>{if(ok)atualizar()})});
  let DIAREF=key(new Date());setInterval(()=>{const k=key(new Date());if(k!==DIAREF){DIAREF=k;try{renderHomeContent();draw();semana()}catch(_){}}},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ultimaCarga>30000)carregar().then(ok=>{if(ok)atualizar()})});
