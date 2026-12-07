@@ -197,14 +197,57 @@ nav.tabs button .ic{width:24px;height:24px}
  .fg2{grid-template-columns:1fr 1fr}.fg2 .full{grid-column:1/-1}
  #admSide .nv .ic{width:20px;height:20px}
 }
+
+/* ---- ajustes v3 ---- */
+header{position:static;padding:6px 12px}
+.brand{margin:0;gap:8px}
+.logo{width:26px;height:22px}
+.brand b{font-size:.86rem;font-weight:700}
+header .hbtn{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;font-size:.8rem;border-radius:8px}
+header .hbtn[hidden]{display:none}
+.search2{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;height:42px;margin-bottom:10px;color:var(--mut)}
+.search2 input{flex:1;border:0;outline:0;background:none;min-width:0;font:inherit;color:var(--ink,inherit)}
+.cgl{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.cg{padding:8px 4px 8px 8px;gap:6px}
+.cg .thm{flex:none;width:54px;height:54px;border-radius:12px;object-fit:cover;background:#e6e9f3}
+.cg .dot{width:54px;height:54px}
+.cg .nx{display:block;font-size:.78rem;color:var(--navy);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setor{margin:18px 0 8px}
+.avl{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#avl.grid{grid-template-columns:minmax(0,1fr)}
+.av{min-width:0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:8px;text-align:left;width:100%}
+.av img,.av .ph{flex:none;width:52px;height:52px;border-radius:9px;object-fit:cover;background:#f1f3fa;display:grid;place-items:center;color:var(--mut)}
+.av .avt{flex:1;min-width:0;display:block}
+.av small{display:block;color:var(--gold);font-weight:800;font-size:.66rem;letter-spacing:.05em;text-transform:uppercase}
+.av b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av .l2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:.82rem;line-height:1.3}
+.wk{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px;padding:2px 16px 8px;-webkit-overflow-scrolling:touch}
+.wd{flex:none;width:72%;max-width:250px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.wd.hj{border-color:var(--gold)}
+.wd h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}.wd h4 span{color:var(--mut);font-weight:600}
+.wc{border-left:4px solid var(--c);background:#f7f8fc;border-radius:8px;padding:6px 9px;margin-bottom:6px;font-size:.9rem}
+.wc b{display:block}.wc small{color:var(--mut)}.wc.xx span{text-decoration:line-through;color:var(--mut)}
+.calday{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.cx{display:block}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#f1f3fa}
+label.ck{display:flex!important;align-items:center;gap:8px;margin-top:12px;font-weight:600}
+label.ck input{width:auto}
+@media(min-width:700px){.cgl{grid-template-columns:repeat(2,1fr)}.avl,#avl.grid{grid-template-columns:repeat(2,1fr)}.wd{width:230px}.wk{margin:0;padding-left:0;padding-right:0;scroll-padding-left:0}}
+@media(min-width:1000px){.cgl{grid-template-columns:repeat(3,1fr)}}
+
+#mapFull{border:0;padding:0;width:min(720px,100vw);height:min(640px,100dvh);max-width:100vw;max-height:100dvh;border-radius:16px;overflow:hidden}
+#mapFull[open]{display:flex;flex-direction:column}
+#mapFull::backdrop{background:rgba(8,14,32,.6)}
+.mfh,.mff{padding:12px 14px;background:#fff}.mfh p{color:var(--mut);font-size:.84rem;margin:2px 0 8px}
+.mfr{display:flex;gap:8px}.mfr input,.mff input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:0 10px;height:42px;font:inherit}
+.mff input{width:100%;margin-bottom:8px;flex:none}.mff .mfr{justify-content:flex-end}
+#pickMap{flex:1;min-height:200px}
+@media(max-width:700px){#mapFull{width:100vw;height:100dvh;border-radius:0}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
- <header><div class="hin">
-  <div class="brand"><div class="logo" aria-hidden="true"></div><div><b>Assembleia de Deus</b><small>Agenda de cultos</small></div><span class="sp"></span><button class="hbtn" id="hbAdm" onclick="abrirAcesso()">Administração</button></div>
-  <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar congregação ou culto" aria-label="Buscar" autocomplete="off"></label>
- </div></header>
+ <header><div class="hin"><div class="brand"><div class="logo" aria-hidden="true"></div><b>Assembleia de Deus</b><span class="sp"></span><button class="hbtn" id="hbAdm" onclick="abrirAcesso()">Entrar</button><button class="hbtn" id="hbOut" onclick="sair()" hidden>Sair</button></div></div></header>
  <nav class="tabs" aria-label="Menu principal">
   <button class="on" data-v="hoje"><svg class="ic"><use href="#i-cal"/></svg>Hoje</button>
   <button data-v="congs"><svg class="ic"><use href="#i-building"/></svg>Congregações</button>
@@ -223,7 +266,7 @@ nav.tabs button .ic{width:24px;height:24px}
   </section>
   <section class="vw" id="v-congs">
    <h2>Congregações</h2><p class="sub">Toque na estrela para marcar a sua. Ela passa a aparecer primeiro em “Hoje”.</p>
-   <div class="chips" id="setChips"></div>
+   <label class="search2"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar congregação" aria-label="Buscar congregação" autocomplete="off"></label><div class="chips" id="setChips"></div>
    <div id="cgl"></div>
   </section>
   <section class="vw" id="v-avisos">
@@ -241,7 +284,7 @@ nav.tabs button .ic{width:24px;height:24px}
 </div>
 <div class="page" id="cpg" hidden></div>
 <div id="adm" hidden></div>
-<dialog id="dlg"></dialog>
+<dialog id="dlg"></dialog><dialog id="mapFull"><div class="mfh"><b>Marcar a congregação no mapa</b><p>Toque no ponto exato ou arraste o marcador. Também dá para buscar um endereço ou colar um link do Google Maps.</p><div class="mfr"><input id="mapSearch" placeholder="Buscar endereço ou local" onkeydown="if(event.key==='Enter'){event.preventDefault();mapaBusca()}"><button type="button" class="btn" onclick="mapaBusca()">Buscar</button></div></div><div id="pickMap"></div><div class="mff"><input id="mapLink" placeholder="Ou cole um link do Google Maps"><div class="mfr"><button type="button" class="btn g" onclick="$('#mapFull').close()">Cancelar</button><button type="button" class="btn" onclick="mapaOk()">Confirmar local</button></div></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -330,7 +373,7 @@ async function carregar(){
   const sn=C.map(c=>c&&c.senha);C=[];
   cs.forEach(c=>{C[c.id]={id:c.id,n:c.nome,b:c.bairro||'',e:c.endereco||'',lat:c.lat,lng:c.lng,photos:c.fotos||[],cover:c.capa||0,dirigente:c.dirigente||'',vice:c.vice||'',setor:c.id===0?0:Math.min(3,Math.max(1,Number(c.setor)||1)),obreiros:[],senha:sn[c.id]}});
   rules=rg.map(r=>({id:r.id,c:r.cong_id,w:r.dia_semana,h:r.hora||'',f:r.fim||'',t:r.titulo,tipo:r.tipo||'',q:r.padrao,date:r.data||''}));
-  custom=ev.map(e=>({id:e.id,c:e.cong_id,t:e.titulo,tipo:e.tipo||'',data:e.data,fim:e.data_fim||'',h:e.hora||'',f:e.hora_fim||'',obs:e.obs||'',rep:e.repete,ate:e.ate||''}));
+  custom=ev.map(e=>({id:e.id,c:e.cong_id,t:e.titulo,tipo:e.tipo||'',data:e.data,fim:e.data_fim||'',h:e.hora||'',f:e.hora_fim||'',obs:e.obs||'',rep:e.repete,ate:e.ate||'',alcance:e.alcance==='todas'?'todas':'local'}));
   cancels=cn.map(x=>x.cong_id+'|'+x.data+'|'+x.chave);
   substituicoes=su.map(x=>({c:x.cong_id,data:x.data,t:x.titulo,tipo:x.tipo||'Evento especial',h:x.hora||'19:00',f:x.fim||'21:00'}));
   ob.forEach(o=>{if(C[o.cong_id])C[o.cong_id].obreiros.push({nome:o.nome,funcao:o.funcao})});
@@ -371,10 +414,10 @@ function occ(e,d){
  if(r=='nth')return d.getDay()==s.getDay()&&Math.ceil(d.getDate()/7)==Math.ceil(s.getDate()/7);
  return false;
 }
-function raw(d,c){
+function raw(d,c,sg){
  const k=key(d),o=[];
  rules.forEach(r=>{if(r.c==c&&(r.q=='date'?qok(r.q,d,r.date):r.w==d.getDay()&&qok(r.q,d,r.date)))o.push({c,h:r.h,f:r.f,t:r.t,tipo:r.tipo,rid:r.id})});
- custom.forEach(e=>{if(e.c==c&&occ(e,d))o.push({c,h:e.h,f:e.f,t:e.t,tipo:e.tipo,obs:e.obs,id:e.id})});
+ custom.forEach(e=>{const g=!sg&&c!==0&&e.c===0&&e.alcance==='todas';if((e.c==c||g)&&occ(e,d))o.push({c,h:e.h,f:e.f,t:e.t,tipo:e.tipo,obs:e.obs,id:e.id,global:g})});
  const sub=substituicoes.find(x=>x.c==c&&x.data===k);
  if(sub){for(let i=o.length-1;i>=0;i--)if(o[i].rid&&String(rules.find(r=>r.id==o[i].rid)?.q||'').startsWith('n'))o.splice(i,1);o.push({c,h:sub.h,f:sub.f,t:sub.t,tipo:sub.tipo,substituida:true})}
  o.forEach(e=>{e.k=c+'|'+k+'|'+(e.rid?'r'+e.rid:'e'+e.id);e.x=cancels.includes(e.k);e.bd=BD[e.k]||null});
@@ -416,7 +459,7 @@ function banner(e,c){
 const rota=c=>'https://www.google.com/maps/dir/?api=1&destination='+(c.lat!=null&&c.lng!=null&&c.lat!==''?encodeURIComponent(c.lat+','+c.lng):encodeURIComponent((c.e||c.n)+', '+(c.b||'Caaporã')+', PB'));
 function cultosDia(d,q){
  const out=[];
- C.forEach(c=>{if(!c)return;raw(d,c.id).forEach(e=>{
+ C.forEach(c=>{if(!c)return;raw(d,c.id,true).forEach(e=>{
   if(q&&!norm(e.t+' '+e.tipo+' '+c.n+' '+c.b).includes(q))return;
   out.push({...e,cong:c})})});
  return out.sort((a,b)=>(b.cong.id===st.fav)-(a.cong.id===st.fav)||a.h.localeCompare(b.h)||alpha(a.cong.n,b.cong.n));
@@ -435,7 +478,7 @@ function estadoCulto(e,ehHoje){
 
 /* ================= público: telas ================= */
 function renderHoje(){
- const now=new Date(),q=norm($('#q').value).trim();
+ const now=new Date(),q='';
  const h=now.getHours();$('#saud').textContent=h<12?'Bom dia!':h<18?'Boa tarde!':'Boa noite!';
  $('#dataTxt').textContent=dataLonga(now);
  const f=C[st.fav];
@@ -458,6 +501,12 @@ function renderHoje(){
  }
  $('#lista').innerHTML=html||'<div class="vz">Nenhum culto encontrado.</div>';
 }
+function proxCulto(id){
+ const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());
+ for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),l=raw(d,id).filter(e=>!e.x&&(i>0||(e.f||e.h)>=hm));
+  if(l.length)return (i===0?'Hoje':i===1?'Amanhã':DIAC[d.getDay()])+' '+esc(fh(l[0].h))+' · '+esc(l[0].t)}
+ return '';
+}
 function renderCongs(){
  const q=norm($('#q').value).trim();
  $('#setChips').innerHTML=[['todos','Todas'],['1','Setor 1'],['2','Setor 2'],['3','Setor 3']].map(x=>'<button class="chip'+(st.setor===x[0]?' on':'')+'" data-s="'+x[0]+'">'+x[1]+'</button>').join('');
@@ -466,7 +515,7 @@ function renderCongs(){
  [0,1,2,3].forEach(n=>{
   if(st.setor!=='todos'&&+st.setor!==n)return;
   const l=C.filter(c=>c&&c.setor===n&&(!q||norm(c.n+' '+c.b).includes(q))).sort((a,b)=>alpha(a.n,b.n));if(!l.length)return;
-  h+='<div class="setor">'+(n?'Setor '+n:'Templo Sede')+'</div><div class="grid">'+l.map(c=>'<div class="cg"><button class="op" onclick="abrirCong('+c.id+')"><span class="dot" style="background:'+SETOR_COR[n]+'">'+esc(c.n[0])+'</span><span class="n"><b>'+esc(c.n)+'</b><small>'+esc(c.b||'Caaporã')+'</small></span></button><button class="star'+(c.id===st.fav?' on':'')+'" data-fav="'+c.id+'" aria-label="Marcar '+esc(c.n)+' como minha congregação">'+ic('star')+'</button></div>').join('')+'</div>';
+  h+='<div class="setor">'+(n?'Setor '+n:'Templo Sede')+'</div><div class="cgl">'+l.map(c=>{const ph=(c.photos||[])[c.cover]||(c.photos||[])[0],pc=proxCulto(c.id);return '<div class="cg"><button class="op" onclick="abrirCong('+c.id+')">'+(ph?'<img class="thm" src="'+esc(ph)+'" alt="" loading="lazy">':'<span class="dot" style="background:'+SETOR_COR[n]+'">'+esc(c.n[0])+'</span>')+'<span class="n"><b>'+esc(c.n)+'</b><small>'+esc(c.b||'Caaporã')+'</small>'+(pc?'<span class="nx">'+pc+'</span>':'')+'</span></button><button class="star'+(c.id===st.fav?' on':'')+'" data-fav="'+c.id+'" aria-label="Marcar '+esc(c.n)+' como minha congregação">'+ic('star')+'</button></div>'}).join('')+'</div>';
  });
  $('#cgl').innerHTML=h||'<div class="vz">Nenhuma congregação encontrada.</div>';
 }
@@ -479,14 +528,22 @@ function avCard(n,clic){
  const tx=n.formato!=='banner'?(n.titulo?'<b>'+esc(n.titulo)+'</b>':'')+(n.texto?'<p>'+esc(n.texto)+'</p>':''):'';
  return '<'+(clic?'button':'div')+' class="aviso"'+(clic?' onclick="abrirCong('+n.c+')"':'')+'><small>'+esc(c?c.n:'')+'</small>'+img+tx+'</'+(clic?'button':'div')+'>';
 }
+function avRow(n){
+ const c=C[n.c],img=n.banner&&n.formato!=='texto'?'<img src="'+esc(n.banner)+'" alt="" loading="lazy">':'<span class="ph">'+ic('bell')+'</span>';
+ return '<button class="av" onclick="avAbrir('+n.id+')">'+img+'<span class="avt"><small>'+esc(n.c===0?'Templo Sede · todas':(c?c.n:''))+'</small><b>'+esc(n.titulo||'Aviso')+'</b>'+(n.texto?'<span class="l2">'+esc(n.texto)+'</span>':'')+'</span></button>';
+}
+function avAbrir(id){
+ const n=notices.find(x=>x.id===id);if(!n)return;const c=C[n.c];
+ dlgOpen('<div class="dd"><small class="mut">'+esc(c?c.n:'')+'</small><h3 style="margin:2px 0 10px">'+esc(n.titulo||'Aviso')+'</h3>'+(n.banner&&n.formato!=='texto'?'<img src="'+esc(n.banner)+'" alt="" style="width:100%;border-radius:10px;margin-bottom:10px">':'')+(n.texto?'<p style="white-space:pre-line">'+esc(n.texto)+'</p>':'')+'<div class="ac"><button class="btn g" onclick="dlgClose()">Fechar</button></div></div>');
+}
 function renderAvisos(){
- const q=norm($('#q').value).trim(),l=avAtivos().filter(n=>!q||norm(n.titulo+' '+n.texto+' '+(C[n.c]?C[n.c].n:'')).includes(q));
- $('#avl').innerHTML=l.length?l.map(n=>avCard(n,true)).join(''):'<div class="vz">Nenhum aviso no momento.</div>';
+ const l=avAtivos();
+ $('#avl').innerHTML=l.length?l.map(n=>avRow(n)).join(''):'<div class="vz">Nenhum aviso no momento.</div>';
 }
 function renderMais(){
  const f=C[st.fav];$('#maisFav').textContent=f?'Marcada: '+f.n:'Nenhuma marcada ainda.';
  $('#maisAdm').innerHTML=ISADM?'<button class="btn" onclick="abrirPainel()">Abrir painel</button> <button class="btn g" onclick="sair()">Sair</button>':'<button class="btn" onclick="abrirAcesso()">Entrar</button>';
- $('#hbAdm').textContent=ISADM?'Painel':'Administração';
+ $('#hbAdm').textContent=ISADM?'Painel':'Entrar';$('#hbOut').hidden=!ISADM;
  $('#hbAdm').onclick=()=>ISADM?abrirPainel():abrirAcesso();
 }
 function render(){renderHoje();renderCongs();renderAvisos();renderMais();if(!$('#cpg').hidden&&cpAtual>=0)renderCong(cpAtual,true)}
@@ -504,21 +561,39 @@ function fecharCong(volta){
  if(volta&&empilhou)history.back();
  else if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 }
+let calM=null,calD=null;
+function calHtml(id){
+ if(!calM){const n=new Date();calM=[n.getFullYear(),n.getMonth()]}
+ const [y,m]=calM,prim=new Date(y,m,1),dias=new Date(y,m+1,0).getDate(),hj=key(new Date());
+ let cel='';for(let i=0;i<prim.getDay();i++)cel+='<span class="cx"></span>';
+ for(let d=1;d<=dias;d++){
+  const dt=new Date(y,m,d),k=key(dt),l=raw(dt,id),pts=[...new Set(l.map(e=>e.x?'#c2410c':typeColor(e.tipo)))].slice(0,4);
+  cel+='<button class="cd'+(k===calD?' sel':'')+(k===hj?' hj':'')+'" onclick="calSel(\''+k+'\')" aria-label="'+d+' de '+MESES[m]+'"><b>'+d+'</b><span class="dots">'+pts.map(c=>'<i style="background:'+esc(c)+'"></i>').join('')+'</span></button>';
+ }
+ let det='';
+ if(calD){const d=new Date(calD+'T00:00'),l=raw(d,id);
+  det='<div class="calday"><b>'+esc(dataLonga(d))+'</b>'+(l.length?l.map(e=>'<div class="row'+(e.x?' xx':'')+'"><span class="hh">'+esc(fh(e.h))+'</span><span class="tt"><b>'+esc(e.t)+'</b>'+(e.x?' <span class="badge r">Cancelado</span>':'')+(e.global?' <span class="badge b">Da sede</span>':'')+'<small>'+esc(e.tipo)+(e.f?' · até '+esc(fh(e.f)):'')+(e.obs?' · '+esc(e.obs):'')+'</small></span></div>').join(''):'<div class="vz" style="padding:14px 0">Nenhum culto neste dia.</div>')+'</div>'}
+ return '<div class="card cal"><div class="cnav"><button type="button" class="ib" aria-label="Mês anterior" onclick="calNav(-1)">'+ic('chev-l')+'</button><b>'+MESES[m]+' de '+y+'</b><button type="button" class="ib" aria-label="Próximo mês" onclick="calNav(1)">'+ic('chev-r')+'</button></div><div class="cwk">'+DIAC.map(d=>'<span>'+d+'</span>').join('')+'</div><div class="cgr">'+cel+'</div>'+det+'</div>';
+}
+function calNav(n){let [y,m]=calM;m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];calD=null;renderCong(cpAtual,true)}
+function calSel(k){calD=calD===k?null:k;renderCong(cpAtual,true)}
+function fixAbre(){const b=$('#fixBox');b.hidden=!b.hidden;$('#fixBtn').classList.toggle('on',!b.hidden)}
 function renderCong(id,mantem){
  const c=C[id],pg=$('#cpg'),top=mantem?pg.scrollTop:0,now=new Date();
+ if(!mantem){calM=null;calD=null}
  let prog='';
- for(let i=0;i<14;i++){
+ for(let i=0;i<7;i++){
   const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),l=raw(d,id);if(!l.length)continue;
-  prog+='<div class="dia">'+(i===0?'Hoje':i===1?'Amanhã':DIA[d.getDay()])+' · '+d.getDate()+' de '+MESES[d.getMonth()]+'</div>'+l.map(e=>'<div class="row'+(e.x?' xx':'')+'"><span class="hh">'+esc(fh(e.h))+'</span><span class="tt"><b>'+esc(e.t)+'</b>'+(e.x?' <span class="badge r">Cancelado</span>':'')+'<small>'+esc(e.f?'até '+fh(e.f):'')+(e.obs?(e.f?' · ':'')+esc(e.obs):'')+'</small></span></div>').join('');
+  prog+='<div class="wd'+(i===0?' hj':'')+'"><h4>'+(i===0?'Hoje':i===1?'Amanhã':DIA[d.getDay()])+' <span>'+d.getDate()+' '+MESES[d.getMonth()].slice(0,3).toLowerCase()+'</span></h4>'+l.map(e=>'<div class="wc'+(e.x?' xx':'')+'" style="--c:'+esc(typeColor(e.tipo))+'"><b>'+esc(fh(e.h))+'</b><span>'+esc(e.t)+(e.x?' <i class="badge r">Cancelado</i>':'')+(e.global?' <i class="badge b">Da sede</i>':'')+'</span>'+(e.obs?'<small>'+esc(e.obs)+'</small>':'')+'</div>').join('')+'</div>';
  }
+ const pode=ISADM&&(OWN<0||OWN===id);
  const fixos=rules.filter(r=>r.c===id).sort((a,b)=>(a.q==='date')-(b.q==='date')||a.w-b.w||a.h.localeCompare(b.h));
- const fx=fixos.map(r=>'<div class="row"><span class="hh">'+esc(r.q==='date'?'—':DIAC[r.w])+'</span><span class="tt"><b>'+esc(r.t)+'</b><small>'+esc(fh(r.h)+(r.f?' às '+fh(r.f):''))+' · '+esc(r.q==='date'&&r.date?r.date.split('-').reverse().join('/'):freqLabel(r.q,r.w))+'</small></span></div>').join('');
+ const fx=pode?'<h3>Programação fixa</h3><button type="button" class="btn g" id="fixBtn" onclick="fixAbre()">'+ic('gear')+' Ver e editar cultos fixos ('+fixos.length+')</button><div id="fixBox" class="card" hidden style="padding:4px 14px;margin-top:10px">'+(fixos.map(r=>'<div class="row"><span class="hh">'+esc(r.q==='date'?'—':DIAC[r.w])+'</span><span class="tt"><b>'+esc(r.t)+'</b><small>'+esc(fh(r.h)+(r.f?' às '+fh(r.f):''))+' · '+esc(r.q==='date'&&r.date?r.date.split('-').reverse().join('/'):freqLabel(r.q,r.w))+'</small></span><button type="button" class="btn g s" onclick="abrirPainel('+id+',\'fix\')">Editar</button></div>').join('')||'<div class="vz">Sem cultos fixos cadastrados.</div>')+'</div>':'';
  const ob=(c.obreiros||[]).length?'<h3>Obreiros</h3><div class="ob">'+c.obreiros.map(o=>'<span>'+esc(o.nome)+' <small>'+esc(o.funcao)+'</small></span>').join('')+'</div>':'';
  const lid=(c.dirigente||c.vice)?'<h3>Liderança</h3><div class="card">'+(c.dirigente?'<div><small class="mut">Dirigente</small><br><b>'+esc(c.dirigente)+'</b></div>':'')+(c.vice?'<div style="margin-top:8px"><small class="mut">Vice-dirigente</small><br><b>'+esc(c.vice)+'</b></div>':'')+'</div>':'';
  const fotos=(c.photos||[]).length?'<h3>Fotos</h3><div class="gal">'+c.photos.map(p=>'<img src="'+esc(p)+'" alt="Foto de '+esc(c.n)+'" loading="lazy">').join('')+'</div>':'';
  const av=notices.filter(n=>n.ativo&&(n.c===id||(n.c===0&&n.alcance==='todas'))&&(!n.data||n.data<=key(now))&&(!n.ate||n.ate>=key(now)));
- const pode=ISADM&&(OWN<0||OWN===id);
- pg.innerHTML='<div class="pgh"><div class="pgi"><button class="back" onclick="fecharCong(true)">'+ic('chev-l')+' Voltar</button><h1>'+esc(c.n)+'</h1><p>'+(c.setor?'Setor '+c.setor+' · ':'')+esc(c.b||'Caaporã')+(c.e?' · '+esc(c.e):'')+'</p><div class="pga"><a class="btn o" target="_blank" rel="noopener" href="'+esc(rota(c))+'">'+ic('pin')+' Como chegar</a><button class="btn" onclick="compartilhar('+id+')">'+ic('share')+' Compartilhar</button><button class="btn" onclick="favoritar('+id+')">'+ic('star')+(st.fav===id?' Minha congregação':' Marcar como minha')+'</button>'+(pode?'<button class="btn" onclick="abrirPainel('+id+')">Editar</button>':'')+'</div></div></div><div class="pgb">'+(av.length?'<h3 style="margin-top:6px">Avisos</h3><div class="grid">'+av.map(n=>avCard(n,false)).join('')+'</div>':'')+'<h3>Próximos cultos</h3>'+(prog||'<div class="vz">Nenhum culto nos próximos 14 dias.</div>')+'<h3>Programação fixa</h3><div class="card" style="padding:4px 14px">'+(fx||'<div class="vz">Sem cultos fixos cadastrados.</div>')+'</div>'+lid+ob+fotos+'</div>';
+ pg.innerHTML='<div class="pgh"><div class="pgi"><button class="back" onclick="fecharCong(true)">'+ic('chev-l')+' Voltar</button><h1>'+esc(c.n)+'</h1><p>'+(c.setor?'Setor '+c.setor+' · ':'')+esc(c.b||'Caaporã')+(c.e?' · '+esc(c.e):'')+'</p><div class="pga"><a class="btn o" target="_blank" rel="noopener" href="'+esc(rota(c))+'">'+ic('pin')+' Como chegar</a><button class="btn" onclick="compartilhar('+id+')">'+ic('share')+' Compartilhar</button><button class="btn" onclick="favoritar('+id+')">'+ic('star')+(st.fav===id?' Minha congregação':' Marcar como minha')+'</button>'+(pode?'<button class="btn" onclick="abrirPainel('+id+')">Editar</button>':'')+'</div></div></div><div class="pgb">'+(av.length?'<h3 style="margin-top:6px">Avisos</h3><div class="avl">'+av.map(n=>avRow(n)).join('')+'</div>':'')+'<h3>Cultos desta semana</h3>'+(prog?'<div class="wk">'+prog+'</div>':'<div class="vz">Nenhum culto nos próximos 7 dias.</div>')+'<h3>Calendário do mês</h3>'+calHtml(id)+fx+lid+ob+fotos+'</div>';
  pg.scrollTop=top;
 }
 async function compartilhar(id){
@@ -566,11 +641,11 @@ function sair(){
 
 /* ================= painel administrativo ================= */
 const can=i=>ISADM&&(OWN<0||OWN===i);
-function abrirPainel(cg){
+function abrirPainel(cg,sub){
  if(!ISADM)return abrirAcesso();
  ADM.tab=OWN<0?(ADM.tab==='set'||ADM.tab==='his'?ADM.tab:'cong'):'cong';
  ADM.cg=OWN>=0?OWN:(cg!=null&&cg!==undefined?cg:null);
- if(cg!=null)ADM.sub='agenda';
+ if(cg!=null)ADM.sub=sub||'agenda';
  if(!$('#cpg').hidden)fecharCong(false);
  $('#adm').hidden=false;document.body.style.overflow='hidden';admRender();
 }
@@ -662,7 +737,7 @@ function agMes(d){
 function agHoje(){const n=new Date();ADM.cm=[n.getFullYear(),n.getMonth()];ADM.cd=key(n);admRender()}
 function agDia(id){
  const d=new Date(ADM.cd+'T00:00'),l=raw(d,id),dom=d.getDay()===0,sub=substituicoes.find(x=>x.c===id&&x.data===ADM.cd);
- const linhas=l.map(e=>'<div class="tr" style="padding-left:0;padding-right:0"><span class="td" style="width:54px">'+esc(fh(e.h))+'</span><span class="nm"><b>'+esc(e.t)+'</b>'+(e.x?' <span class="badge r">Cancelado</span>':'')+(e.substituida?' <span class="badge b">Domingo alterado</span>':'')+(e.bd&&(e.bd.b||e.bd.p||e.bd.l)?' <span class="badge g">Banner do dia</span>':'')+'<small>'+esc(e.tipo)+(e.obs?' · '+esc(e.obs):'')+'</small></span><span class="ac2">'+(e.substituida?'':ibt('image','Banner, pregador e louvor do dia','bdForm('+id+',\''+e.k+'\')')+ibt(e.x?'check':'ban',e.x?'Restaurar culto':'Cancelar neste dia','admCancela(\''+e.k+'\')',e.x?'':'d')+(e.id?ibt('edit','Editar evento','evForm('+e.id+','+id+')')+ibt('trash','Excluir evento','evDel('+e.id+')','d'):''))+'</span></div>').join('');
+ const linhas=l.map(e=>'<div class="tr" style="padding-left:0;padding-right:0"><span class="td" style="width:54px">'+esc(fh(e.h))+'</span><span class="nm"><b>'+esc(e.t)+'</b>'+(e.x?' <span class="badge r">Cancelado</span>':'')+(e.substituida?' <span class="badge b">Domingo alterado</span>':'')+(e.global?' <span class="badge b">Da sede</span>':'')+(e.bd&&(e.bd.b||e.bd.p||e.bd.l)?' <span class="badge g">Banner do dia</span>':'')+'<small>'+esc(e.tipo)+(e.obs?' · '+esc(e.obs):'')+'</small></span><span class="ac2">'+(e.substituida?'':ibt('image','Banner, pregador e louvor do dia','bdForm('+id+',\''+e.k+'\')')+ibt(e.x?'check':'ban',e.x?'Restaurar culto':'Cancelar neste dia','admCancela(\''+e.k+'\')',e.x?'':'d')+(e.id&&!e.global?ibt('edit','Editar evento','evForm('+e.id+','+id+')')+ibt('trash','Excluir evento','evDel('+e.id+')','d'):''))+'</span></div>').join('');
  return '<div class="card" style="padding:12px 14px 6px"><div class="ahd" style="margin-bottom:4px"><b>'+esc(dataLonga(d))+'</b><button class="btn s" onclick="evForm(0,'+id+',\''+ADM.cd+'\')">'+ic('plus')+'Novo neste dia</button></div>'+(linhas||'<div class="vz" style="padding:18px 8px">Nenhum culto neste dia.</div>')+(dom?'<div class="tr" style="padding-left:0;padding-right:0"><span class="nm"><small>'+(sub?'A programação deste domingo foi alterada.':'Trocar a programação só deste domingo')+'</small></span><span class="ac2"><button class="btn g s" onclick="subForm('+id+',\''+ADM.cd+'\')">'+(sub?'Editar':'Alterar')+'</button>'+(sub?'<button class="btn d s" onclick="subVolta('+id+',\''+ADM.cd+'\')">Voltar ao padrão</button>':'')+'</span></div>':'')+'</div>';
 }
 
@@ -673,7 +748,7 @@ function admGeral(){
  let cols='';
  for(let i=0;i<7;i++){
   const d=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+i),k=key(d),it=[];
-  cs.forEach(c=>raw(d,c.id).forEach(e=>it.push({e,c})));
+  cs.forEach(c=>raw(d,c.id,true).forEach(e=>it.push({e,c})));
   it.sort((a,b)=>a.e.h.localeCompare(b.e.h)||alpha(a.c.n,b.c.n));
   cols+='<div class="wkc'+(k===hj?' hj':'')+'"><h4>'+DIAC[i]+' · '+d.getDate()+'/'+pad(d.getMonth()+1)+'</h4>'+(it.length?it.map(({e,c})=>'<button class="wi'+(e.x?' x':'')+'" style="--c:'+esc(typeColor(e.tipo))+'" onclick="agIr('+c.id+',\''+k+'\')"><b>'+esc(fh(e.h))+' '+esc(e.t)+'</b><small>'+esc(c.n)+'</small></button>').join(''):'<small class="mut">Sem cultos</small>')+'</div>';
  }
@@ -763,13 +838,14 @@ async function admCancela(k){
 const REPS=[['once','Uma vez'],['wk','Toda semana'],['alt','A cada 2 semanas'],['md','Todo mês, no mesmo dia'],['nth','Todo mês, na mesma semana']];
 function evForm(eid,cid,dt){
  const e=custom.find(x=>x.id===eid)||{t:'',tipo:'Evento especial',data:dt||key(new Date()),fim:'',h:'19:00',f:'21:00',obs:'',rep:'once',ate:''};
- dlgOpen('<form class="dd" onsubmit="return evSave(event,'+(eid||0)+','+cid+')"><h3>'+(eid?'Editar evento':'Novo evento')+'</h3><label for="et">Título</label><input id="et" required maxlength="80" value="'+esc(e.t)+'"><label for="etp">Tipo</label><input id="etp" list="tps" value="'+esc(e.tipo)+'"><datalist id="tps">'+todosTipos().map(t=>'<option value="'+esc(t)+'">').join('')+'</datalist><div class="two"><div><label for="ed">Data</label><input id="ed" type="date" required value="'+esc(e.data)+'"></div><div><label for="ef2">Até (vários dias)</label><input id="ef2" type="date" value="'+esc(e.fim)+'"></div></div><div class="two"><div><label for="eh">Início</label><input id="eh" type="time" value="'+esc(e.h)+'"></div><div><label for="ehf">Fim</label><input id="ehf" type="time" value="'+esc(e.f)+'"></div></div><div class="two"><div><label for="er">Repete</label><select id="er">'+REPS.map(x=>'<option value="'+x[0]+'"'+(x[0]===e.rep?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div><div><label for="ea">Repete até</label><input id="ea" type="date" value="'+esc(e.ate)+'"></div></div><label for="eo">Observação</label><input id="eo" maxlength="140" value="'+esc(e.obs)+'"><p class="er" id="ee"></p><div class="ac"><button type="button" class="btn g" onclick="dlgClose()">Cancelar</button><button class="btn">Salvar</button></div></form>');
+ dlgOpen('<form class="dd" onsubmit="return evSave(event,'+(eid||0)+','+cid+')"><h3>'+(eid?'Editar evento':'Novo evento')+'</h3><label for="et">Título</label><input id="et" required maxlength="80" value="'+esc(e.t)+'"><label for="etp">Tipo</label><input id="etp" list="tps" value="'+esc(e.tipo)+'"><datalist id="tps">'+todosTipos().map(t=>'<option value="'+esc(t)+'">').join('')+'</datalist><div class="two"><div><label for="ed">Data</label><input id="ed" type="date" required value="'+esc(e.data)+'"></div><div><label for="ef2">Até (vários dias)</label><input id="ef2" type="date" value="'+esc(e.fim)+'"></div></div><div class="two"><div><label for="eh">Início</label><input id="eh" type="time" value="'+esc(e.h)+'"></div><div><label for="ehf">Fim</label><input id="ehf" type="time" value="'+esc(e.f)+'"></div></div><div class="two"><div><label for="er">Repete</label><select id="er">'+REPS.map(x=>'<option value="'+x[0]+'"'+(x[0]===e.rep?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div><div><label for="ea">Repete até</label><input id="ea" type="date" value="'+esc(e.ate)+'"></div></div><label for="eo">Observação</label><input id="eo" maxlength="140" value="'+esc(e.obs)+'">'+(cid===0?'<label class="ck"><input type="checkbox" id="eal"'+(e.alcance==='todas'?' checked':'')+'> Mostrar em todas as congregações</label>':'')+'<p class="er" id="ee"></p><div class="ac"><button type="button" class="btn g" onclick="dlgClose()">Cancelar</button><button class="btn">Salvar</button></div></form>');
 }
 async function evSave(ev,eid,cid){
  ev.preventDefault();const d=$('#ed').value,fim=$('#ef2').value;
  if(fim&&fim<d){$('#ee').textContent='A data final não pode ser anterior à inicial.';return false}
  const tipo=$('#etp').value.trim();if(!tipo){$('#ee').textContent='Informe o tipo.';return false}
  const o={id:eid||null,c:cid,t:$('#et').value.trim(),tipo,data:d,fim,h:$('#eh').value,f:$('#ehf').value||'',obs:$('#eo').value.trim(),rep:$('#er').value,ate:$('#ea').value||''};
+ if(cid===0)o.alc=$('#eal')&&$('#eal').checked?'todas':'local';
  const b=ev.target.querySelector('button:not([type=button])');b.disabled=true;
  try{await rpc('salvar_evento',{p_senha:SENHA,p_ev:o})}catch(x){b.disabled=false;$('#ee').textContent=x.message;return false}
  await carregar();dlgClose();admRefresh();toast('Evento salvo');return false;
@@ -793,7 +869,44 @@ async function obrSave(e,id){
 function admDados(id){
  const c=C[id],mestre=OWN<0,ob=c.obreiros||[];
  const f=(rot,idc,val,ex,cls)=>'<div class="'+(cls||'')+'"><label for="'+idc+'">'+rot+'</label><input class="fi" id="'+idc+'" '+(ex||'')+' value="'+esc(val)+'"></div>';
- return '<form onsubmit="return dadosSave(event,'+id+')"><div class="fg2">'+f('Nome','gn',c.n,'required maxlength="80"')+f('Bairro / localidade','gb',c.b,'maxlength="80"')+f('Endereço','ge',c.e,'maxlength="140"','full')+(mestre&&id>0?'<div><label for="gs">Setor</label><select class="fi" id="gs">'+[1,2,3].map(n=>'<option value="'+n+'"'+(c.setor===n?' selected':'')+'>Setor '+n+'</option>').join('')+'</select></div>':'')+f('Latitude','gla',c.lat==null?'':c.lat,'inputmode="decimal"')+f('Longitude','glo',c.lng==null?'':c.lng,'inputmode="decimal"')+f('Dirigente','gd',c.dirigente,'maxlength="80"')+f('Vice-dirigente','gv',c.vice,'maxlength="80"')+(!mestre?'<div class="full"><label for="gpw">Nova senha de acesso (deixe em branco para manter)</label><input class="fi" id="gpw" type="password" autocomplete="new-password" maxlength="40"></div>':'')+'</div><div class="card obsum" style="margin:14px 0"><b style="margin-right:6px">Obreiros</b>'+(ob.length?ob.slice(0,5).map(o=>'<span class="p">'+esc(o.nome)+'</span>').join('')+(ob.length>5?'<span class="p">+'+(ob.length-5)+'</span>':''):'<span class="mut" style="font-size:.9rem">Nenhum cadastrado</span>')+'<span style="flex:1"></span><button type="button" class="btn g s" onclick="obrForm('+id+')">'+ic('users')+'Gerenciar obreiros ('+ob.length+')</button></div><button class="btn">Salvar dados</button></form>';
+ return '<form onsubmit="return dadosSave(event,'+id+')"><div class="fg2">'+f('Nome','gn',c.n,'required maxlength="80"')+f('Bairro / localidade','gb',c.b,'maxlength="80"')+f('Endereço','ge',c.e,'maxlength="140"','full')+(mestre&&id>0?'<div><label for="gs">Setor</label><select class="fi" id="gs">'+[1,2,3].map(n=>'<option value="'+n+'"'+(c.setor===n?' selected':'')+'>Setor '+n+'</option>').join('')+'</select></div>':'')+'<div class="full"><button type="button" class="btn o" style="width:100%" onclick="mapaAbrir()">'+ic('pin')+' Marcar no mapa</button></div>'+f('Latitude','gla',c.lat==null?'':c.lat,'inputmode="decimal"')+f('Longitude','glo',c.lng==null?'':c.lng,'inputmode="decimal"')+f('Dirigente','gd',c.dirigente,'maxlength="80"')+f('Vice-dirigente','gv',c.vice,'maxlength="80"')+(!mestre?'<div class="full"><label for="gpw">Nova senha de acesso (deixe em branco para manter)</label><input class="fi" id="gpw" type="password" autocomplete="new-password" maxlength="40"></div>':'')+'</div><div class="card obsum" style="margin:14px 0"><b style="margin-right:6px">Obreiros</b>'+(ob.length?ob.slice(0,5).map(o=>'<span class="p">'+esc(o.nome)+'</span>').join('')+(ob.length>5?'<span class="p">+'+(ob.length-5)+'</span>':''):'<span class="mut" style="font-size:.9rem">Nenhum cadastrado</span>')+'<span style="flex:1"></span><button type="button" class="btn g s" onclick="obrForm('+id+')">'+ic('users')+'Gerenciar obreiros ('+ob.length+')</button></div><button class="btn">Salvar dados</button></form>';
+}
+
+/* --- marcar no mapa (Leaflet + OpenStreetMap/Esri) --- */
+let MP=null,MK=null,MXY=null,MCID=null;
+function mapaLib(){return new Promise((ok,er)=>{if(window.L)return ok();if(!document.getElementById('lfcss')){const l=document.createElement('link');l.id='lfcss';l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.appendChild(l)}const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';sc.onload=ok;sc.onerror=er;document.head.appendChild(sc)})}
+function mapaPonto(la,lo){MXY=[la,lo];if(!MP)return;if(!MK){MK=L.marker([la,lo],{draggable:true}).addTo(MP);MK.on('dragend',e=>{const q=e.target.getLatLng();MXY=[q.lat,q.lng]})}else MK.setLatLng([la,lo])}
+async function mapaAbrir(){
+ const id=ADM.cg,c=C[id];MCID=id;const num=v=>{v=String(v||'').trim().replace(',','.');return v!==''&&isFinite(+v)?+v:null};
+ const la=num($('#gla').value),lo=num($('#glo').value),tem=la!==null&&lo!==null;
+ $('#mapLink').value='';$('#mapSearch').value='';$('#mapFull').showModal();
+ try{await mapaLib()}catch(_){$('#mapFull').close();toast('Não foi possível carregar o mapa. Verifique a conexão.');return}
+ setTimeout(()=>{
+  if(!MP){
+   MP=L.map('pickMap').setView([-7.515,-34.99],13);
+   const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+   const E='https://server.arcgisonline.com/ArcGIS/rest/services/',o={maxNativeZoom:17,maxZoom:19};
+   const sat=L.layerGroup([L.tileLayer(E+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{...o,attribution:'Imagens © Esri'}),L.tileLayer(E+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',o)]);
+   sat.addTo(MP);L.control.layers({'Satélite':sat,'Ruas':osm},null,{position:'topright',collapsed:false}).addTo(MP);
+   MP.on('click',e=>mapaPonto(e.latlng.lat,e.latlng.lng));
+  }
+  MP.invalidateSize();
+  if(MK){MP.removeLayer(MK);MK=null}MXY=null;
+  if(tem){mapaPonto(la,lo);MP.setView([la,lo],17)}else MP.setView([-7.515,-34.99],13);
+ },150);
+}
+async function mapaBusca(){
+ const q=$('#mapSearch').value.trim();if(!q)return;
+ try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(q+', Caaporã, PB')),a=await r.json();
+  if(a[0]){mapaPonto(+a[0].lat,+a[0].lon);MP.setView([+a[0].lat,+a[0].lon],17)}else toast('Endereço não encontrado.')}catch(_){toast('Busca indisponível.')}
+}
+function mapaLinkXY(u){const m=u.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||u.match(/[?&](?:q|query|destination)=(-?\d+(?:\.\d+)?)[,%2C]+(-?\d+(?:\.\d+)?)/)||u.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);return m?[+m[1],+m[2]]:null}
+function mapaOk(){
+ const link=$('#mapLink').value.trim();
+ if(link){const xy=mapaLinkXY(link);if(!xy){toast('Não consegui extrair coordenadas desse link.');return}MXY=xy}
+ if(!MXY){toast('Toque num ponto do mapa ou cole um link.');return}
+ $('#gla').value=MXY[0].toFixed(6);$('#glo').value=MXY[1].toFixed(6);$('#mapFull').close();
+ toast('Local marcado. Toque em Salvar dados para guardar.');
 }
 async function dadosSave(e,id){
  e.preventDefault();const c=C[id],num=v=>{v=v.trim().replace(',','.');return v===''?'':(isFinite(+v)?v:null)};
@@ -957,7 +1070,7 @@ $('#dpick').addEventListener('change',e=>{
  $$('#fchips .chip[data-f]').forEach(b=>b.classList.remove('on'));$('#chData').classList.add('on');
  const p=e.target.value.split('-');$('#chDataT').textContent=p[2]+'/'+p[1];renderHoje();
 });
-$('#q').addEventListener('input',()=>{renderHoje();renderCongs();renderAvisos()});
+$('#q').addEventListener('input',renderCongs);
 function pelaHash(){
  const m=/^#(?:c|congregacao)-(\d+)/.exec(location.hash);
  if(m&&C[+m[1]]&&CARGA==='ok')abrirCong(+m[1],true);else if(!m&&!$('#cpg').hidden)fecharCong(false);
